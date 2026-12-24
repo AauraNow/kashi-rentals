@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { siteConfig, getWhatsAppBookingUrl } from '@/lib/config';
 
 export const metadata: Metadata = {
-  title: "About Us | The Awaken AI Mobility Network & Kashi Rentals",
-  description: "Learn about Kashi Rentals by Awaken AI — modernizing two-wheeler mobility in Varanasi by aggregating verified local fleets. Transparent pricing, sanitized helmets, 24/7 support.",
+  title: "About Us | Riding by Shitlas",
+  description: "Learn about Riding by Shitlas — modernizing two-wheeler mobility in Varanasi by aggregating verified local fleets. Transparent pricing, sanitized helmets, 24/7 support.",
   alternates: {
     canonical: `${siteConfig.url}/about`,
   },
@@ -38,7 +38,7 @@ export default function AboutPage() {
               Varanasi is one of the oldest living cities in the world. Its true magic lives inside ancient cobblestone lanes, riverside ghats, and neighbourhood sweet shops — places where tourist buses and auto rickshaws cannot reach.
             </p>
             <p>
-              Before Kashi Rentals, renting a scooty in Varanasi meant dealing with fragmented roadside shops, unpredictable pricing, arbitrary security deposit disputes, and unmaintained vehicles. We set out to fix that by building a modern rental aggregator network.
+              Before Riding, renting a scooty in Varanasi meant dealing with fragmented roadside shops, unpredictable pricing, arbitrary security deposit disputes, and unmaintained vehicles. We set out to fix that by building a modern rental aggregator network.
             </p>
             <p>
               Today, we partner with verified local fleet operators across Varanasi. We inspect every vehicle across 18 safety checkpoints, enforce standardized fair pricing starting at ₹299/day, guarantee prompt deposit refunds, and back every rider with 24/7 on-call roadside assistance.
@@ -95,10 +95,10 @@ export default function AboutPage() {
       {/* Multi-City Expansion Roadmap */}
       <section className="section-padding bg-white">
         <div className="container-custom max-w-4xl text-center">
-          <span className="badge-ember text-xs mb-3">Expansion Roadmap</span>
+          <span className="badge-sky text-xs mb-3">Expansion Roadmap</span>
           <h2 className="heading-lg mb-4">From Kashi to India&apos;s Cultural Circuits</h2>
           <p className="text-dark-600 text-sm max-w-2xl mx-auto mb-8">
-            Varanasi is our launch hub. Under the Awaken AI mobility banner, we are preparing expansion into Ayodhya, Prayagraj, and Rishikesh to deliver the same reliable two-wheeler freedom.
+            Varanasi is our launch hub. As part of Shitlas, we are preparing expansion into Ayodhya, Prayagraj, and Rishikesh to deliver the same reliable two-wheeler freedom.
           </p>
 
           <div className="flex flex-wrap justify-center gap-2 max-w-md mx-auto">

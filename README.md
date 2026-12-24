@@ -1,4 +1,4 @@
-# Kashi Rentals - Next.js 14 Website
+# Riding by Shitlas - Landing Site (Next.js)
 
 A production-ready, SEO-optimized Next.js 14 website for a scooty and bike rental business in Varanasi (Kashi/Banaras). Built with TypeScript, Tailwind CSS, and designed to dominate local search results.
 
@@ -264,3 +264,11 @@ Proprietary - All rights reserved
 ## 📞 Support
 
 For support, email contact@awakenais.com or call +91 7348745464
+
+## Rebrand notes (Riding by Shitlas)
+
+Brand, URL and contact details live in `lib/config.ts`. Optional env vars:
+
+- `NEXT_PUBLIC_SITE_URL`: canonical site URL (default `https://riding.shitlas.com`)
+- `NEXT_PUBLIC_BOOKING_URL`: dynamic booking web app. When set, all "Compare Rates / Find a Ride" buttons go there; otherwise they open WhatsApp.
+- `NEXT_PUBLIC_PLAY_STORE_URL`, `NEXT_PUBLIC_APP_STORE_URL`: show store buttons in the app section.

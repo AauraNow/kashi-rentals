@@ -6,7 +6,7 @@ import { siteConfig, getWhatsAppBookingUrl } from '@/lib/config';
 
 export const metadata: Metadata = {
   title: "Bike Rental in Varanasi | Royal Enfield & Pulsar from ₹499/day",
-  description: "Rent premium motorcycles in Varanasi from verified local fleets. Royal Enfield Classic 350, Bajaj Pulsar 150, Honda CB Shine near Cantt Station & BHU. By Awaken AI.",
+  description: "Rent premium motorcycles in Varanasi from verified local fleets. Royal Enfield Classic 350, Bajaj Pulsar 150, Honda CB Shine near Cantt Station & BHU. By Riding.",
   keywords: [
     "bike rental in varanasi",
     "royal enfield rental varanasi",
@@ -27,7 +27,7 @@ export default function BikeRentalPage() {
     "serviceType": "Motorcycle & Bike Rental",
     "provider": {
       "@type": "LocalBusiness",
-      "name": "Kashi Rentals • by Awaken AI"
+      "name": "Riding by Shitlas"
     },
     "areaServed": {
       "@type": "City",
@@ -144,7 +144,7 @@ export default function BikeRentalPage() {
                 >
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <span className="badge-ember text-[11px]">
+                      <span className="badge-sky text-[11px]">
                         {bike.badge}
                       </span>
                       <span className="badge-verified text-[11px]">

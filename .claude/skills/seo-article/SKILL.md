@@ -1,9 +1,9 @@
 ---
 name: seo-article
-description: Daily SEO/AEO content run for Kashi Rentals. Researches upcoming Varanasi events and search demand, then writes ONE new article, refreshes ONE existing article, or logs research only, and opens a draft PR for human review. Use when asked to run the content pipeline, write a blog post for the site, or refresh an existing post.
+description: Daily SEO/AEO content run for Riding by Shitlas. Researches upcoming Varanasi events and search demand, then writes ONE new article, refreshes ONE existing article, or logs research only, and opens a draft PR for human review. Use when asked to run the content pipeline, write a blog post for the site, or refresh an existing post.
 ---
 
-# Kashi Rentals daily content run
+# Riding by Shitlas daily content run
 
 Goal: earn search and AI-answer traffic from people planning a Varanasi trip, and turn it into scooty/bike bookings.
 Every run ends in exactly one of: **a draft PR with one new article**, **a draft PR with one refreshed article**, or **a research-only update** (also a PR, touching only `content/seo/`).

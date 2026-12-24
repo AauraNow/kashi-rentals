@@ -3,8 +3,9 @@ import type { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 import { locations } from '@/lib/locations';
 import { vehicles } from '@/lib/pricing';
-import { siteConfig, getWhatsAppBookingUrl, getWhatsAppPartnerUrl } from '@/lib/config';
+import { siteConfig, getBookingUrl, getWhatsAppPartnerUrl } from '@/lib/config';
 import QuickBookWidget from '@/components/QuickBookWidget';
+import AppDownload from '@/components/AppDownload';
 
 // Dynamic imports for performance
 const LocationCard = dynamic(() => import('@/components/LocationCard'), {
@@ -12,28 +13,27 @@ const LocationCard = dynamic(() => import('@/components/LocationCard'), {
 });
 const FAQItem = dynamic(() => import('@/components/FAQItem'));
 const StructuredData = dynamic(() => import('@/components/StructuredData'));
-const ReviewCarousel = dynamic(() => import('@/components/ReviewCarousel'));
 
 export const metadata: Metadata = {
-  title: "Scooty & Bike Rental in Varanasi | Starting ₹299/day • Verified Fleets",
-  description: "Book affordable scooty and bike rentals in Varanasi from verified local fleets. Honda Activa, TVS Jupiter, Royal Enfield near Cantt, BHU, Assi Ghat, Sigra. By Awaken AI.",
+  title: "Bike, Scooty & Car Rental in Varanasi | Compare Rates from ₹299/day",
+  description: "Riding by Shitlas compares bike, scooty and car rentals from verified local partners in Varanasi. Honda Activa, TVS Jupiter, Royal Enfield and more near Cantt, BHU, Assi Ghat and Sigra.",
   keywords: [
-    "scooty rental in varanasi",
     "bike rental in varanasi",
+    "scooty rental in varanasi",
+    "car rental in varanasi",
     "rent scooty in banaras",
     "rent bike in kashi",
-    "two wheeler rental varanasi",
-    "self drive scooty varanasi",
-    "affordable bike rental banaras",
+    "self drive rental varanasi",
+    "compare rental rates varanasi",
     "activa on rent in varanasi",
-    "kashi rentals awaken ai"
+    "riding by shitlas"
   ],
   alternates: {
     canonical: siteConfig.url,
   },
   openGraph: {
-    title: "Scooty & Bike Rental in Varanasi | Starting ₹299/day • Kashi Rentals",
-    description: "Explore Varanasi with freedom. Affordable scooty & bike rental from verified local fleets. Instant WhatsApp confirmation in 2 mins.",
+    title: "Bike, Scooty & Car Rental in Varanasi | Riding by Shitlas",
+    description: "One place to compare rentals from verified local partners in Varanasi. Bikes and scooties from ₹299/day.",
     url: siteConfig.url,
     type: 'website',
   },
@@ -41,28 +41,48 @@ export const metadata: Metadata = {
 
 const faqs = [
   {
+    question: "What is Riding by Shitlas?",
+    answer: "Riding is a rental aggregator from Shitlas. We bring verified local bike, scooty and car rental partners onto one platform so you can compare rates, facilities and pickup options in one place instead of visiting shop after shop. We are live in Varanasi (Kashi) and expanding to more cities."
+  },
+  {
+    question: "Is Riding a rental company, or do you list other businesses?",
+    answer: "Riding is a platform, not a single rental shop. The vehicles belong to independent local rental partners who use the Riding app to manage bookings and list their best rates. You book through Riding and pick up from the partner nearest to you."
+  },
+  {
+    question: "How do I book a bike, scooty or car in Varanasi?",
+    answer: "Tell us what you want to rent, where you want to pick it up and for how many days. We take you to the booking page to compare rates from partners. On mobile we suggest the Riding app for the fastest booking, and you can also chat with us on WhatsApp."
+  },
+  {
+    question: "Do I have to pay anything to use Riding?",
+    answer: "Searching and comparing is free. You pay the rental rate shown by the partner, plus any refundable security deposit the partner requires at pickup. Fuel is not included."
+  },
+  {
+    question: "I run a bike, scooty or car rental business. How do I join?",
+    answer: "Rental businesses can join as partners, list their fleet and manage bookings through the Riding app. Message us on WhatsApp or use the contact page and our team will walk you through onboarding."
+  },
+  {
     question: "What is the minimum age and requirement to rent a two-wheeler?",
     answer: "You must be at least 18 years old and hold a valid government-issued two-wheeler driving license. Both Indian and international driving permits are accepted."
   },
   {
     question: "Do I need to pay a security deposit?",
-    answer: "Yes, a refundable security deposit of ₹1,000 to ₹1,500 is required at pickup. It is 100% refunded immediately via UPI or cash upon returning the vehicle in safe condition."
+    answer: "Most partners ask for a refundable security deposit (typically ₹1,000 to ₹1,500 for two-wheelers), returned via UPI or cash when you bring the vehicle back in good condition. The exact amount is shown by the partner."
   },
   {
     question: "What documents are needed for rental?",
-    answer: "You need your original Driving License, an Aadhar Card (or Passport / Voter ID), and hotel booking confirmation or local address proof. We take minimal verification in under 5 minutes."
+    answer: "You need your original Driving License, an Aadhar Card (or Passport / Voter ID), and hotel booking confirmation or local address proof. Verification at pickup is quick."
   },
   {
     question: "Are helmets provided with the rental?",
-    answer: "Yes, one sanitized ISI-marked helmet is provided completely FREE with every scooty and bike rental. An additional pillion helmet is available for a nominal ₹50/day."
+    answer: "Partners include a helmet with every scooty and bike rental. A pillion helmet is usually available for a small extra charge; confirm with the partner when booking."
   },
   {
     question: "What happens if a vehicle breaks down or has a flat tire?",
-    answer: "We provide 24/7 roadside assistance across Varanasi. Simply send us a WhatsApp location, and our partner network will dispatch help or replace your vehicle within 2 hours."
+    answer: "Our rental partners provide roadside assistance across Varanasi. Message us your location on WhatsApp and we will coordinate with the partner to get help or a replacement to you."
   },
   {
     question: "Can I pick up at Varanasi Cantt Railway Station and return near Assi Ghat?",
-    answer: "Yes! Flexible pickup and drop-off can be arranged across our 12+ hubs including Cantt Station, Assi Ghat, Sigra, and BHU Lanka. Please request flexible drop when booking."
+    answer: "Often yes. Our partners cover areas including Cantt Station, Assi Ghat, Sigra and BHU Lanka. Request a different drop-off area when booking and the partner will confirm."
   },
   {
     question: "Is fuel included in the rental price?",
@@ -70,172 +90,231 @@ const faqs = [
   },
   {
     question: "Can I take the scooty or bike outside Varanasi to Sarnath or Chunar?",
-    answer: "Yes! Trips to Sarnath, Ramnagar Fort, and Chunar are fully permitted. For longer inter-city trips, kindly inform our desk during WhatsApp confirmation."
+    answer: "Yes. Trips to Sarnath, Ramnagar Fort and Chunar are fine. For longer inter-city trips, tell the partner when you confirm your booking."
   }
 ];
 
 export default function HomePage() {
-  const localBusinessSchema = {
+  const organizationSchema = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Kashi Rentals by Awaken AI",
-    "image": `${siteConfig.url}/logo.png`,
-    "description": "Affordable scooty and bike rental marketplace in Varanasi. Rent verified two-wheelers starting ₹299/day with doorstep delivery and 24/7 support.",
-    "@id": siteConfig.url,
+    "@type": "Organization",
+    "name": "Shitlas",
     "url": siteConfig.url,
-    "telephone": siteConfig.contact.phone,
-    "priceRange": "₹299 - ₹799",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Near Varanasi Cantonment Railway Station, Mahmoorganj",
-      "addressLocality": "Varanasi",
-      "addressRegion": "Uttar Pradesh",
-      "postalCode": "221002",
-      "addressCountry": "IN"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": siteConfig.contact.coordinates.latitude,
-      "longitude": siteConfig.contact.coordinates.longitude
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      "opens": siteConfig.contact.businessHours.open,
-      "closes": siteConfig.contact.businessHours.close
-    },
-    "areaServed": ["Varanasi", "Banaras", "Kashi", "Sigra", "BHU", "Assi Ghat", "Lanka", "Sarnath", "Godowlia"]
+    "logo": `${siteConfig.url}/logo.png`,
+    "brand": { "@type": "Brand", "name": "Riding" },
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": siteConfig.contact.phone,
+      "email": siteConfig.contact.email,
+      "contactType": "customer support",
+      "areaServed": "IN",
+      "availableLanguage": ["English", "Hindi"]
+    }
   };
+
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Riding by Shitlas",
+    "url": siteConfig.url,
+    "description": siteConfig.description,
+    "inLanguage": "en-IN",
+    "publisher": { "@type": "Organization", "name": "Shitlas" }
+  };
+
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Bike, scooty and car rental comparison in Varanasi",
+    "serviceType": "Vehicle rental marketplace",
+    "provider": { "@type": "Organization", "name": "Riding by Shitlas", "url": siteConfig.url },
+    "areaServed": { "@type": "City", "name": "Varanasi" },
+    "description": "Compare daily rates and facilities from verified local bike, scooty and car rental partners in Varanasi, with pickup near Cantt Station, BHU, Assi Ghat, Sigra and Godowlia.",
+    "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "INR",
+      "lowPrice": "299",
+      "highPrice": "799",
+      "offerCount": vehicles.length
+    }
+  };
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map((faq) => ({
+      "@type": "Question",
+      "name": faq.question,
+      "acceptedAnswer": { "@type": "Answer", "text": faq.answer }
+    }))
+  };
+
+  const findRideUrl = getBookingUrl({ customText: "Hi! I want to compare bike, scooty and car rentals in Varanasi." });
 
   return (
     <>
-      <StructuredData data={localBusinessSchema} />
+      <StructuredData data={organizationSchema} />
+      <StructuredData data={websiteSchema} />
+      <StructuredData data={serviceSchema} />
+      <StructuredData data={faqSchema} />
 
-      {/* ───────────────────────────────────────────
-          1. Hero Section: Modern Minimal Landing Page
-      ─────────────────────────────────────────── */}
-      <section className="relative overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24 bg-gradient-to-b from-dark-50/70 via-white to-white">
-        {/* Subtle Ambient Radial Glow */}
-        <div 
-          className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[360px] bg-primary-500/10 rounded-full blur-[110px] pointer-events-none -z-10" 
+      {/* 1. Hero */}
+      <section className="relative overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24 bg-gradient-to-b from-primary-50 via-white to-white">
+        <div
+          className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[380px] bg-primary-300/25 rounded-full blur-[120px] pointer-events-none -z-10"
           aria-hidden="true"
         />
 
         <div className="container-custom px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto text-center">
-            
-            {/* Live Status Pill */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-dark-200/80 shadow-subtle mb-6 animate-fadeIn">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-primary-200 shadow-subtle mb-6 animate-fadeIn">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span className="text-xs font-semibold text-dark-800">
-                Live in Varanasi • 15-Minute Pickup Available
+                Now live in Varanasi (Kashi)
               </span>
-              <span className="text-[10px] uppercase font-bold text-primary-600 bg-primary-50 px-2 py-0.5 rounded-full">
-                Starting ₹299/day
+              <span className="text-[10px] uppercase font-bold text-primary-700 bg-primary-50 px-2 py-0.5 rounded-full">
+                From ₹299/day
               </span>
             </div>
 
-            {/* Headline */}
             <h1 className="heading-xl mb-5 text-dark-950 font-extrabold tracking-tight">
-              Rent Scooties & Bikes in Varanasi <br className="hidden sm:inline" />
-              <span className="text-primary-600">From Verified Local Fleets</span>
+              Rent a Bike, Scooty or Car in Varanasi <br className="hidden sm:inline" />
+              <span className="text-primary-600">at the Best Local Rates</span>
             </h1>
 
-            {/* Subhead */}
             <p className="text-base sm:text-lg md:text-xl text-dark-600 max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
-              Experience Kashi at your own pace. Clean, serviced Honda Activas, TVS Jupiters, and Royal Enfields with free helmets, zero hidden fees, and doorstep delivery.
+              Riding brings verified local rental partners onto one platform. Compare rates and facilities from trusted fleets, then book in minutes. Explore Kashi at your own pace.
             </p>
 
-            {/* Interactive Quick Booking Widget */}
             <QuickBookWidget locations={locations} />
 
-            {/* Micro Trust Indicators */}
             <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-dark-600">
-              <div className="flex items-center gap-1.5">
-                <svg className="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                </svg>
-                <span>Zero Hidden Fees</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <svg className="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                </svg>
-                <span>Free Sanitized Helmet</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <svg className="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                </svg>
-                <span>24/7 Roadside Assistance</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <svg className="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                </svg>
-                <span>100% Refundable Deposit</span>
-              </div>
+              {["Verified local partners", "Compare rates in one place", "Doorstep delivery options", "Support on WhatsApp"].map((item) => (
+                <div key={item} className="flex items-center gap-1.5">
+                  <svg className="w-4 h-4 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>{item}</span>
+                </div>
+              ))}
             </div>
-
           </div>
         </div>
       </section>
 
-      {/* ───────────────────────────────────────────
-          2. Verified Vehicle Fleet Showcase
-      ─────────────────────────────────────────── */}
+      {/* 2. Mobile app prompt: first thing mobile visitors see after the hero */}
+      <AppDownload variant="banner" />
+
+      {/* 3. What is Riding (AEO-friendly definition block) */}
       <section className="section-padding bg-white border-t border-dark-100">
+        <div className="container-custom max-w-4xl">
+          <div className="text-center mb-10">
+            <div className="inline-flex items-center gap-1.5 badge-pill mb-3">
+              <span>🌬️</span>
+              <span>About Riding</span>
+            </div>
+            <h2 className="heading-lg">What Is Riding by Shitlas?</h2>
+          </div>
+          <div className="space-y-4 text-sm sm:text-base text-dark-700 leading-relaxed">
+            <p>
+              <strong className="text-dark-950">Riding is a vehicle rental aggregator built by Shitlas.</strong>{' '}
+              Instead of walking from shop to shop, you can compare bike, scooty and car rentals from verified local partners and pick the one that fits your budget and route.
+            </p>
+            <p>
+              We are starting in <strong className="text-dark-950">Varanasi (Kashi)</strong>, where visitors move between ghats, temples, BHU, Sarnath and Cantt Station, and where a scooty is often the easiest way to get around. Riding is designed as a global brand, so the same platform will open in more cities as we grow.
+            </p>
+            <p>
+              Rental partners use the Riding app to list vehicles, manage bookings and reach new customers. Customers get clearer rates, more choice and one place to ask for help.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. How it works */}
+      <section className="section-padding bg-primary-50/50 border-t border-b border-primary-100">
+        <div className="container-custom">
+          <div className="text-center max-w-2xl mx-auto mb-14">
+            <div className="inline-flex items-center gap-1.5 badge-pill mb-3">
+              <span>⚡</span>
+              <span>Simple by design</span>
+            </div>
+            <h2 className="heading-lg">How Riding Works</h2>
+            <p className="text-dark-600 text-sm md:text-base mt-2">
+              From search to keys in hand in three steps
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              { n: "01", t: "Tell us what you need", d: "Pick a bike, scooty or car, your pickup area in Varanasi and how many days you need it." },
+              { n: "02", t: "Compare local partners", d: "See rates and facilities from verified rental partners and choose the best match. On mobile, the Riding app is the fastest way to book." },
+              { n: "03", t: "Pick up and ride", d: "Collect from a partner near you or ask for doorstep delivery where offered. Keep your driving licence and an ID handy." },
+            ].map((step) => (
+              <div key={step.n} className="bg-white p-7 rounded-2xl border border-primary-100 shadow-subtle">
+                <div className="w-10 h-10 rounded-full bg-primary-50 text-primary-600 font-bold flex items-center justify-center text-sm mb-4 border border-primary-100">
+                  {step.n}
+                </div>
+                <h3 className="text-lg font-bold text-dark-950 mb-2">{step.t}</h3>
+                <p className="text-dark-600 text-sm leading-relaxed">{step.d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Sample rates from partners */}
+      <section className="section-padding bg-white">
         <div className="container-custom">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
             <div>
               <div className="inline-flex items-center gap-1.5 badge-pill mb-3">
                 <span>🛵</span>
-                <span>Verified Inventory</span>
+                <span>Popular in Varanasi</span>
               </div>
-              <h2 className="heading-lg">Available Fleet for Rent</h2>
+              <h2 className="heading-lg">Popular Rentals and Starting Rates</h2>
               <p className="text-dark-600 text-sm md:text-base mt-2">
-                All vehicles pass an 18-point inspection before every customer handover
+                Typical starting daily rates from our partners. Final rates are shown at booking.
               </p>
             </div>
-            
+
             <div className="mt-4 md:mt-0 flex gap-2">
               <Link href="/scooty-rental-in-varanasi" className="btn-outline text-xs py-2 px-4">
-                Scooty Fleet (₹299)
+                Scooties
               </Link>
               <Link href="/bike-rental-in-varanasi" className="btn-outline text-xs py-2 px-4">
-                Bike Fleet (₹499+)
+                Bikes
               </Link>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {vehicles.slice(0, 6).map((vehicle, index) => {
-              const bookingUrl = getWhatsAppBookingUrl({
+            {vehicles.slice(0, 6).map((vehicle) => {
+              const bookingUrl = getBookingUrl({
                 vehicle: `${vehicle.name} (₹${vehicle.pricePerDay}/day)`,
                 duration: 1
               });
 
               return (
                 <div
-                  key={index}
-                  className="bg-white border border-dark-200/80 rounded-2xl p-6 sm:p-7 shadow-subtle hover:border-dark-300 hover:shadow-card transition-all duration-300 flex flex-col justify-between"
+                  key={vehicle.name}
+                  className="bg-white border border-dark-200/80 rounded-2xl p-6 sm:p-7 shadow-subtle hover:border-primary-300 hover:shadow-card transition-all duration-300 flex flex-col justify-between"
                 >
                   <div>
-                    {/* Badge row */}
                     <div className="flex items-center justify-between mb-3">
                       <span className="badge-pill text-[11px] uppercase tracking-wider font-semibold">
                         {vehicle.type === 'scooty' ? '🛵 Scooty' : '🏍️ Motorcycle'}
                       </span>
                       <span className="badge-verified text-[11px]">
-                        ✓ Verified Fleet
+                        ✓ Verified Partners
                       </span>
                     </div>
 
                     <h3 className="text-xl font-bold text-dark-950 mb-1">
                       {vehicle.name}
                     </h3>
-                    
+
                     <div className="flex items-baseline gap-1.5 my-3">
+                      <span className="text-xs font-medium text-dark-500">from</span>
                       <span className="text-3xl font-extrabold text-primary-600 tracking-tight">
                         ₹{vehicle.pricePerDay}
                       </span>
@@ -244,10 +323,9 @@ export default function HomePage() {
                       </span>
                     </div>
 
-                    {/* Features list */}
                     <div className="py-4 border-t border-b border-dark-100 my-4 space-y-2">
-                      {vehicle.features.slice(0, 4).map((feature, idx) => (
-                        <div key={idx} className="flex items-center gap-2 text-xs text-dark-700">
+                      {vehicle.features.slice(0, 4).map((feature) => (
+                        <div key={feature} className="flex items-center gap-2 text-xs text-dark-700">
                           <svg className="w-3.5 h-3.5 text-primary-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
                           </svg>
@@ -264,7 +342,7 @@ export default function HomePage() {
                       rel="noopener noreferrer"
                       className="btn-primary w-full text-center text-xs sm:text-sm py-2.5 rounded-xl font-semibold justify-center"
                     >
-                      <span>Book on WhatsApp</span>
+                      <span>Compare Rates</span>
                       <span>→</span>
                     </a>
                     <Link
@@ -281,168 +359,59 @@ export default function HomePage() {
 
           <div className="text-center mt-12">
             <Link href="/pricing" className="btn-secondary text-sm">
-              <span>View All Rates & Long-Term Discounts</span>
+              <span>See All Rates & Long-Term Discounts</span>
               <span>→</span>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* ───────────────────────────────────────────
-          3. How It Works: 3-Step Simple Roadmap
-      ─────────────────────────────────────────── */}
-      <section className="section-padding bg-dark-50/60 border-t border-b border-dark-100">
+      {/* 6. Why Riding */}
+      <section className="section-padding bg-dark-50/60 border-t border-dark-100">
         <div className="container-custom">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <div className="inline-flex items-center gap-1.5 badge-pill mb-3">
-              <span>⚡</span>
-              <span>Fast & Frictionless</span>
-            </div>
-            <h2 className="heading-lg">How Kashi Rentals Works</h2>
+            <h2 className="heading-lg">Why Travelers Choose Riding</h2>
             <p className="text-dark-600 text-sm md:text-base mt-2">
-              Get on the road in under 15 minutes with our streamlined booking flow
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
-            {/* Step 1 */}
-            <div className="bg-white p-7 rounded-2xl border border-dark-200/80 shadow-subtle relative">
-              <div className="w-10 h-10 rounded-full bg-primary-50 text-primary-600 font-bold flex items-center justify-center text-sm mb-4 border border-primary-100">
-                01
-              </div>
-              <h3 className="text-lg font-bold text-dark-950 mb-2">Select Your Ride</h3>
-              <p className="text-dark-600 text-sm leading-relaxed">
-                Choose an Activa, Jupiter, or motorcycle that fits your journey, duration, and pickup location in Varanasi.
-              </p>
-            </div>
-
-            {/* Step 2 */}
-            <div className="bg-white p-7 rounded-2xl border border-dark-200/80 shadow-subtle relative">
-              <div className="w-10 h-10 rounded-full bg-primary-50 text-primary-600 font-bold flex items-center justify-center text-sm mb-4 border border-primary-100">
-                02
-              </div>
-              <h3 className="text-lg font-bold text-dark-950 mb-2">Quick WhatsApp Confirmation</h3>
-              <p className="text-dark-600 text-sm leading-relaxed">
-                Tap to connect with our booking desk. Verify your Driving License and lock in your vehicle in 2 minutes.
-              </p>
-            </div>
-
-            {/* Step 3 */}
-            <div className="bg-white p-7 rounded-2xl border border-dark-200/80 shadow-subtle relative">
-              <div className="w-10 h-10 rounded-full bg-primary-50 text-primary-600 font-bold flex items-center justify-center text-sm mb-4 border border-primary-100">
-                03
-              </div>
-              <h3 className="text-lg font-bold text-dark-950 mb-2">Pickup & Ride Freely</h3>
-              <p className="text-dark-600 text-sm leading-relaxed">
-                Collect keys and your free sanitized helmet from any hub or have it delivered directly to your hotel.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ───────────────────────────────────────────
-          4. Why Choose Us (Aggregator Value Proposition)
-      ─────────────────────────────────────────── */}
-      <section className="section-padding bg-white">
-        <div className="container-custom">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <h2 className="heading-lg">Why Travelers Choose Our Platform</h2>
-            <p className="text-dark-600 text-sm md:text-base mt-2">
-              Built to make urban exploration in Kashi safe, affordable, and worry-free
+              More choice, clearer prices and one place to get help
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div className="card-minimal">
-              <div className="w-10 h-10 rounded-xl bg-primary-50 border border-primary-100 flex items-center justify-center text-primary-600 mb-4">
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
+            {[
+              { t: "Best local rates", d: "Partners compete on one platform, so you can compare daily rates from ₹299 instead of guessing at the shop counter.", icon: "M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" },
+              { t: "Verified partners", d: "We onboard local rental businesses and check them before they appear, so you rent from real, reachable operators.", icon: "M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" },
+              { t: "Pickup where you are", d: "Partners cover Cantt Station, Assi Ghat, Sigra, BHU Lanka, Godowlia and more, with doorstep delivery from many of them.", icon: "M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z M15 11a3 3 0 11-6 0 3 3 0 016 0z" },
+              { t: "Bikes, scooties and cars", d: "From a budget Activa for the ghats to a Royal Enfield for Sarnath or a car for the family, pick the ride that fits your trip.", icon: "M13 10V3L4 14h7v7l9-11h-7z" },
+              { t: "Help when you need it", d: "Message the Riding team on WhatsApp for questions, changes or breakdown coordination with your rental partner.", icon: "M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" },
+              { t: "Built to grow", d: "Varanasi is our first city. The same Riding experience is planned for more travel cities across India and beyond.", icon: "M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" },
+            ].map((item) => (
+              <div key={item.t} className="card-minimal">
+                <div className="w-10 h-10 rounded-xl bg-primary-50 border border-primary-100 flex items-center justify-center text-primary-600 mb-4">
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    {item.icon.split(' M').map((d, i) => (
+                      <path key={i} strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={i === 0 ? d : `M${d}`} />
+                    ))}
+                  </svg>
+                </div>
+                <h3 className="text-lg font-bold text-dark-950 mb-2">{item.t}</h3>
+                <p className="text-dark-600 text-sm leading-relaxed">{item.d}</p>
               </div>
-              <h3 className="text-lg font-bold text-dark-950 mb-2">Transparent Pricing</h3>
-              <p className="text-dark-600 text-sm leading-relaxed">
-                Direct rates from ₹299/day. No unexpected hidden fees, no surge charges. Fully refundable deposit on return.
-              </p>
-            </div>
-
-            <div className="card-minimal">
-              <div className="w-10 h-10 rounded-xl bg-primary-50 border border-primary-100 flex items-center justify-center text-primary-600 mb-4">
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                </svg>
-              </div>
-              <h3 className="text-lg font-bold text-dark-950 mb-2">18-Point Inspection</h3>
-              <p className="text-dark-600 text-sm leading-relaxed">
-                Brakes, tires, engine, and lights thoroughly tested before each rental. Sanitized ISI helmet provided.
-              </p>
-            </div>
-
-            <div className="card-minimal">
-              <div className="w-10 h-10 rounded-xl bg-primary-50 border border-primary-100 flex items-center justify-center text-primary-600 mb-4">
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-              </div>
-              <h3 className="text-lg font-bold text-dark-950 mb-2">12+ Pickup Hubs</h3>
-              <p className="text-dark-600 text-sm leading-relaxed">
-                Convenient pickup at Varanasi Cantt Station, Assi Ghat, Sigra, BHU Lanka, and doorstep delivery across hotels.
-              </p>
-            </div>
-
-            <div className="card-minimal">
-              <div className="w-10 h-10 rounded-xl bg-primary-50 border border-primary-100 flex items-center justify-center text-primary-600 mb-4">
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
-                </svg>
-              </div>
-              <h3 className="text-lg font-bold text-dark-950 mb-2">24/7 Roadside Network</h3>
-              <p className="text-dark-600 text-sm leading-relaxed">
-                Flat tire or breakdown? Our Varanasi support network sends on-site assistance or a replacement ride in 2 hours.
-              </p>
-            </div>
-
-            <div className="card-minimal">
-              <div className="w-10 h-10 rounded-xl bg-primary-50 border border-primary-100 flex items-center justify-center text-primary-600 mb-4">
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
-              </div>
-              <h3 className="text-lg font-bold text-dark-950 mb-2">15-Min Express Pickup</h3>
-              <p className="text-dark-600 text-sm leading-relaxed">
-                Minimal paperwork. Show your original Driving License + ID, inspect the vehicle, and start exploring instantly.
-              </p>
-            </div>
-
-            <div className="card-minimal">
-              <div className="w-10 h-10 rounded-xl bg-primary-50 border border-primary-100 flex items-center justify-center text-primary-600 mb-4">
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-                </svg>
-              </div>
-              <h3 className="text-lg font-bold text-dark-950 mb-2">Verified Host Fleets</h3>
-              <p className="text-dark-600 text-sm leading-relaxed">
-                Aggregated from top-rated local operators in Banaras, giving you maximum vehicle availability even in peak festive seasons.
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ───────────────────────────────────────────
-          5. Pickup Hubs Across Varanasi
-      ─────────────────────────────────────────── */}
-      <section className="section-padding bg-dark-50/50 border-t border-dark-100">
+      {/* 7. Pickup areas */}
+      <section className="section-padding bg-white border-t border-dark-100">
         <div className="container-custom">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <div className="inline-flex items-center gap-1.5 badge-pill mb-3">
               <span>📍</span>
-              <span>Convenient Access</span>
+              <span>Across Kashi</span>
             </div>
-            <h2 className="heading-lg">Pickup Hubs Across Varanasi</h2>
+            <h2 className="heading-lg">Pickup Areas Across Varanasi</h2>
             <p className="text-dark-600 text-sm md:text-base mt-2">
-              Collect and return your ride close to major transit spots and ghats
+              Collect and return close to major transit spots, ghats and campuses
             </p>
           </div>
 
@@ -459,54 +428,34 @@ export default function HomePage() {
 
           <div className="text-center mt-10">
             <Link href="/locations" className="btn-outline text-xs sm:text-sm">
-              <span>View All 12+ Pickup Locations & Route Maps</span>
+              <span>View All Pickup Areas & Route Maps</span>
               <span>→</span>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* ───────────────────────────────────────────
-          6. Verified Customer Testimonials
-      ─────────────────────────────────────────── */}
-      <section className="section-padding bg-white border-t border-dark-100">
-        <div className="container-custom">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <div className="inline-flex items-center gap-1.5 badge-pill mb-3">
-              <span>⭐</span>
-              <span>4.9 / 5 Rating</span>
-            </div>
-            <h2 className="heading-lg">What Our Renters Say</h2>
-            <p className="text-dark-600 text-sm md:text-base mt-2">
-              Trusted by 5,000+ travelers, students, and pilgrims exploring Varanasi
-            </p>
-          </div>
+      {/* 8. App download (full variant, also the desktop entry point) */}
+      <AppDownload variant="section" />
 
-          <ReviewCarousel />
-        </div>
-      </section>
-
-      {/* ───────────────────────────────────────────
-          7. B2B Operator Lead Funnel: List Your Fleet
-      ─────────────────────────────────────────── */}
-      <section className="section-padding bg-gradient-to-b from-dark-50 to-white border-t border-dark-100">
+      {/* 9. Partner funnel */}
+      <section className="section-padding bg-gradient-to-b from-primary-50/60 to-white border-t border-dark-100">
         <div className="container-custom max-w-5xl">
-          <div className="bg-dark-950 text-white rounded-3xl p-8 sm:p-12 relative overflow-hidden border border-dark-900 shadow-xl">
-            {/* Ambient Ember Glow in corner */}
-            <div 
-              className="absolute -right-20 -top-20 w-80 h-80 bg-primary-500/20 rounded-full blur-[90px] pointer-events-none" 
+          <div className="bg-gradient-to-br from-primary-700 to-primary-900 text-white rounded-3xl p-8 sm:p-12 relative overflow-hidden shadow-xl">
+            <div
+              className="absolute -right-20 -top-20 w-80 h-80 bg-primary-300/25 rounded-full blur-[90px] pointer-events-none"
               aria-hidden="true"
             />
 
             <div className="relative z-10 max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-dark-900 text-primary-400 border border-dark-800 mb-4">
-                💼 For Two-Wheeler Fleet Owners & Agencies
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-primary-100 border border-white/20 mb-4">
+                💼 For Bike, Scooty & Car Rental Businesses
               </span>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white mb-4">
-                List Your Rental Fleet on Awaken Rentals
+                Grow Your Rental Business With Riding
               </h2>
-              <p className="text-dark-300 text-sm sm:text-base leading-relaxed mb-8">
-                Do you own scooties or bikes in Varanasi or Uttar Pradesh? Join our aggregator platform to connect directly with high-intent tourists, students, and travelers. Zero upfront listing fees.
+              <p className="text-primary-100 text-sm sm:text-base leading-relaxed mb-8">
+                Run a rental shop or fleet in Varanasi? List your vehicles on Riding, manage bookings from the partner app and reach tourists, students and pilgrims actively searching for a ride. No upfront listing fee.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3">
@@ -514,16 +463,16 @@ export default function HomePage() {
                   href={getWhatsAppPartnerUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-primary py-3.5 px-6 text-sm justify-center"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white text-primary-800 font-semibold text-sm rounded-full hover:bg-primary-50 transition-colors"
                 >
-                  <span>Chat With Partner Onboarding</span>
+                  <span>Become a Partner</span>
                   <span>→</span>
                 </a>
                 <Link
                   href="/contact"
-                  className="btn-outline border-dark-700 bg-dark-900 text-dark-200 hover:bg-dark-800 hover:text-white text-sm py-3.5 px-6 justify-center"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 border border-white/30 text-white font-medium text-sm rounded-full hover:bg-white/10 transition-colors"
                 >
-                  Submit Fleet Details
+                  Talk to Our Team
                 </Link>
               </div>
             </div>
@@ -531,65 +480,49 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ───────────────────────────────────────────
-          8. SEO & AEO Optimized FAQ Accordion
-      ─────────────────────────────────────────── */}
+      {/* 10. FAQ */}
       <section className="section-padding bg-white border-t border-dark-100">
         <div className="container-custom max-w-4xl">
           <div className="text-center mb-12">
             <h2 className="heading-lg mb-3">Frequently Asked Questions</h2>
             <p className="text-dark-600 text-sm sm:text-base">
-              Everything you need to know about renting a scooty or motorcycle in Varanasi
+              About Riding and renting a bike, scooty or car in Varanasi
             </p>
           </div>
 
           <div className="space-y-3.5">
-            {faqs.map((faq, index) => (
-              <FAQItem key={index} question={faq.question} answer={faq.answer} />
+            {faqs.map((faq) => (
+              <FAQItem key={faq.question} question={faq.question} answer={faq.answer} />
             ))}
-          </div>
-
-          <div className="mt-12 text-center">
-            <p className="text-sm text-dark-600 mb-3">Still have a specific question?</p>
-            <a
-              href={getWhatsAppBookingUrl({ customText: "Hi! I have a question about renting a scooty in Varanasi." })}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-outline text-xs sm:text-sm py-2.5 px-5"
-            >
-              <span>Ask Our Help Desk on WhatsApp</span>
-              <span>→</span>
-            </a>
           </div>
         </div>
       </section>
 
-      {/* ───────────────────────────────────────────
-          9. Bottom High-Converting Action Card
-      ─────────────────────────────────────────── */}
-      <section className="section-padding bg-dark-50 border-t border-dark-100">
+      {/* 11. Bottom CTA */}
+      <section className="section-padding bg-primary-50/60 border-t border-primary-100">
         <div className="container-custom max-w-4xl text-center">
-          <div className="bg-white border border-dark-200/80 rounded-3xl p-8 sm:p-12 shadow-card">
+          <div className="bg-white border border-primary-100 rounded-3xl p-8 sm:p-12 shadow-card">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-dark-950 mb-4">
               Ready to Ride in Varanasi?
             </h2>
             <p className="text-dark-600 text-base max-w-xl mx-auto mb-8">
-              Book your ride in 2 minutes. Transparent rates starting at ₹299/day, sanitized helmet included, and instant pickup.
+              Compare rentals from verified local partners, with rates from ₹299/day.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <a
-                href={getWhatsAppBookingUrl({ customText: "Hi! I'm ready to rent a scooty/bike in Varanasi. Please confirm availability." })}
+                href={findRideUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-primary text-sm py-3.5 px-8 justify-center"
               >
-                <span>💬 Book on WhatsApp Now</span>
+                <span>Find My Ride</span>
+                <span>→</span>
               </a>
               <Link
                 href="/pricing"
                 className="btn-outline text-sm py-3.5 px-6 justify-center"
               >
-                View Full Pricing Table
+                View Rental Rates
               </Link>
             </div>
           </div>

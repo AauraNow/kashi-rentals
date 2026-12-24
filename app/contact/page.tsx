@@ -68,7 +68,7 @@ export default function ContactPage() {
           </div>
           <h1 className="heading-xl mb-4">Get in Touch</h1>
           <p className="text-base sm:text-lg text-dark-600 max-w-2xl mx-auto">
-            Book your ride or list your two-wheeler fleet on the Awaken Rentals platform. Our Varanasi support desk is available 7 AM – 9 PM daily.
+            Book your ride or list your two-wheeler fleet on the Riding platform. Our Varanasi support desk is available 7 AM – 9 PM daily.
           </p>
         </div>
       </section>

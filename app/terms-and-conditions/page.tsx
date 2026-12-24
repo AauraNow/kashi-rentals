@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { siteConfig } from '@/lib/config';
 
 export const metadata: Metadata = {
-  title: "Terms and Conditions & Rental Policy | Kashi Rentals",
+  title: "Terms and Conditions & Rental Policy | Riding by Shitlas",
   description: "Terms and conditions for two-wheeler rentals in Varanasi. Transparent rental policies, security deposit rules, documents, and cancellation guidelines.",
   alternates: {
     canonical: `${siteConfig.url}/terms-and-conditions`,

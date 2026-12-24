@@ -35,7 +35,7 @@ export async function generateMetadata(props: BlogPostProps): Promise<Metadata> 
   const data = post.frontmatter;
 
   return {
-    title: `${data.title} | Kashi Rentals Blog`,
+    title: `${data.title} | Riding by Shitlas Blog`,
     description: data.description,
     keywords: data.keywords,
     alternates: {
@@ -127,7 +127,7 @@ export default async function BlogPost(props: BlogPostProps) {
             <span className="text-dark-900 truncate max-w-xs">{data.title}</span>
           </nav>
 
-          <span className="badge-ember text-xs mb-3">
+          <span className="badge-sky text-xs mb-3">
             {data.category}
           </span>
 

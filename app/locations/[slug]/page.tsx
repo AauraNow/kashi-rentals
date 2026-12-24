@@ -24,7 +24,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   }
 
   return {
-    title: `${location.title} | Kashi Rentals`,
+    title: `${location.title} | Riding by Shitlas`,
     description: location.metaDescription,
     keywords: location.keywords,
     alternates: {
