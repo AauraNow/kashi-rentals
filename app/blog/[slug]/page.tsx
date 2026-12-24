@@ -13,16 +13,17 @@ marked.setOptions({
 });
 
 interface BlogPostProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export async function generateStaticParams() {
   return getPostSlugs().map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: BlogPostProps): Promise<Metadata> {
+export async function generateMetadata(props: BlogPostProps): Promise<Metadata> {
+  const params = await props.params;
   const post = getPost(params.slug);
 
   if (!post) {
@@ -51,7 +52,8 @@ export async function generateMetadata({ params }: BlogPostProps): Promise<Metad
   };
 }
 
-export default function BlogPost({ params }: BlogPostProps) {
+export default async function BlogPost(props: BlogPostProps) {
+  const params = await props.params;
   const post = getPost(params.slug);
 
   if (!post) {

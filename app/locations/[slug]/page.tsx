@@ -13,7 +13,8 @@ export async function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const location = getLocationBySlug(params.slug);
 
   if (!location) {
@@ -38,7 +39,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default function LocationPage({ params }: { params: { slug: string } }) {
+export default async function LocationPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const location = getLocationBySlug(params.slug);
 
   if (!location) {
