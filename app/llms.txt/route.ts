@@ -18,18 +18,19 @@ export function GET() {
     '',
     `> ${siteConfig.description}`,
     '',
-    `${siteConfig.name} rents scooties and motorcycles in ${siteConfig.currentCity} from verified local fleets. ` +
-      `Bookings are made on WhatsApp (+${siteConfig.contact.whatsappNumber}) or by phone (${siteConfig.contact.phoneDisplay}), ` +
-      `${siteConfig.contact.businessHours.display}. Email: ${siteConfig.contact.email}.`,
+    `${siteConfig.name} is a vehicle rental aggregator by ${siteConfig.parentBrand}. Local bike, scooty and car rental partners list their fleets on ${siteConfig.name} and customers compare rates and book in one place. ` +
+      `It is live in ${siteConfig.currentCity} first, with more cities planned. ` +
+      `Support is on WhatsApp (+${siteConfig.contact.whatsappNumber}) or by phone (${siteConfig.contact.phoneDisplay}), ` +
+      `${siteConfig.contact.businessHours.display}. Email: ${siteConfig.contact.email}. Rental businesses can apply to join as partners via the contact page.`,
     '',
-    '## Rentals and pricing',
+    '## Rentals and starting rates',
     '',
     `- [Pricing](${url}/pricing): daily, weekly and monthly rental rates`,
     `- [Scooty rental in Varanasi](${url}/scooty-rental-in-varanasi)`,
     `- [Bike rental in Varanasi](${url}/bike-rental-in-varanasi)`,
     ...vehicles.map((v) => `- ${v.name} (${v.type}): from ₹${v.pricePerDay}/day`),
     '',
-    '## Pickup locations',
+    '## Pickup areas in Varanasi',
     '',
     ...locations.map((l) => `- [${l.name}](${url}/locations/${l.slug}): ${l.description}`),
     '',

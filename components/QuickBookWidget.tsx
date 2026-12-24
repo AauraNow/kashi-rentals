@@ -1,19 +1,19 @@
 'use client';
 
 import { useState } from 'react';
-import { getWhatsAppBookingUrl } from '@/lib/config';
+import { getBookingUrl } from '@/lib/config';
 
 interface QuickBookWidgetProps {
   locations: { name: string; slug: string }[];
 }
 
 export default function QuickBookWidget({ locations }: QuickBookWidgetProps) {
-  const [vehicle, setVehicle] = useState('Honda Activa 6G (₹299/day)');
+  const [vehicle, setVehicle] = useState('Scooty (from ₹299/day)');
   const [pickup, setPickup] = useState('Varanasi Cantt Station');
   const [duration, setDuration] = useState('1');
 
   const handleBook = () => {
-    const url = getWhatsAppBookingUrl({
+    const url = getBookingUrl({
       vehicle,
       location: pickup,
       duration,
@@ -26,35 +26,33 @@ export default function QuickBookWidget({ locations }: QuickBookWidgetProps) {
       <div className="text-xs font-semibold uppercase tracking-wider text-dark-500 mb-3 flex items-center justify-between">
         <span className="flex items-center gap-1.5 text-dark-900">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          Quick Booking & Rate Check
+          Find Your Ride
         </span>
-        <span className="text-primary-600 font-medium">Instant WhatsApp Confirmation</span>
+        <span className="text-primary-600 font-medium">Compare local partners</span>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {/* Vehicle Select */}
         <div>
           <label className="block text-[11px] font-semibold text-dark-600 uppercase mb-1">
-            Choose Vehicle
+            I Need A
           </label>
           <select
             value={vehicle}
             onChange={(e) => setVehicle(e.target.value)}
             className="w-full bg-dark-50 border border-dark-200/80 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-medium text-dark-900 focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition-all cursor-pointer"
           >
-            <option value="Honda Activa 6G (₹299/day)">🛵 Honda Activa 6G • ₹299/day</option>
-            <option value="TVS Jupiter 110cc (₹299/day)">🛵 TVS Jupiter • ₹299/day</option>
-            <option value="Hero Pleasure Plus (₹299/day)">🛵 Hero Pleasure+ • ₹299/day</option>
-            <option value="Honda CB Shine 125cc (₹499/day)">🏍️ Honda CB Shine 125cc • ₹499/day</option>
-            <option value="Bajaj Pulsar 150 (₹599/day)">🏍️ Bajaj Pulsar 150 • ₹599/day</option>
-            <option value="Royal Enfield Classic 350 (₹799/day)">🏍️ Royal Enfield 350 • ₹799/day</option>
+            <option value="Scooty (from ₹299/day)">🛵 Scooty • from ₹299/day</option>
+            <option value="Motorcycle (from ₹499/day)">🏍️ Motorcycle • from ₹499/day</option>
+            <option value="Royal Enfield (from ₹799/day)">🏍️ Royal Enfield • from ₹799/day</option>
+            <option value="Car">🚗 Car • rates on request</option>
           </select>
         </div>
 
         {/* Pickup Hub Select */}
         <div>
           <label className="block text-[11px] font-semibold text-dark-600 uppercase mb-1">
-            Pickup Hub
+            Pickup Area
           </label>
           <select
             value={pickup}
@@ -62,10 +60,10 @@ export default function QuickBookWidget({ locations }: QuickBookWidgetProps) {
             className="w-full bg-dark-50 border border-dark-200/80 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-medium text-dark-900 focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition-all cursor-pointer"
           >
             <option value="Varanasi Cantt Station">📍 Varanasi Cantt Station</option>
-            <option value="Assi Ghat Hub">📍 Assi Ghat Hub</option>
-            <option value="BHU Lanka Hub">📍 BHU Lanka Hub</option>
+            <option value="Assi Ghat">📍 Assi Ghat</option>
+            <option value="BHU Lanka">📍 BHU Lanka</option>
             <option value="Sigra Central">📍 Sigra Central</option>
-            <option value="Godowlia Temple Hub">📍 Godowlia Temple Hub</option>
+            <option value="Godowlia Temple Area">📍 Godowlia Temple Area</option>
             <option value="Mahmoorganj">📍 Mahmoorganj</option>
             <option value="Sarnath Circuit">📍 Sarnath Circuit</option>
             <option value="Hotel Doorstep Delivery">🏨 Hotel Doorstep Delivery</option>
@@ -97,7 +95,7 @@ export default function QuickBookWidget({ locations }: QuickBookWidgetProps) {
             onClick={handleBook}
             className="flex-1 btn-primary text-xs sm:text-sm py-2.5 px-3 rounded-xl justify-center font-semibold whitespace-nowrap"
           >
-            <span>Book Ride</span>
+            <span>Compare Rates</span>
             <span>→</span>
           </button>
         </div>

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useState } from 'react';
-import { siteConfig, getWhatsAppBookingUrl, getWhatsAppPartnerUrl } from '@/lib/config';
+import { siteConfig, getBookingUrl, getWhatsAppPartnerUrl } from '@/lib/config';
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -15,13 +15,13 @@ export default function Header() {
           
           {/* Brand Logo & Platform Wordmark */}
           <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="relative w-9 h-9 md:w-11 md:h-11 rounded-xl overflow-hidden bg-primary-50 border border-primary-100 flex items-center justify-center transition-transform group-hover:scale-105">
+            <div className="relative w-9 h-9 md:w-11 md:h-11 rounded-xl overflow-hidden flex items-center justify-center transition-transform group-hover:scale-105">
               <Image
-                src="/logo.png"
-                alt="Kashi Rentals - by Awaken AI"
+                src="/logo.svg"
+                alt="Riding by Shitlas"
                 width={44}
                 height={44}
-                className="object-contain p-0.5"
+                className="object-contain"
                 priority
               />
             </div>
@@ -36,7 +36,7 @@ export default function Header() {
                 </span>
               </div>
               <span className="text-[11px] text-dark-500 font-medium hidden md:block">
-                Launch Hub: <span className="text-dark-900 font-semibold">{siteConfig.currentCity}</span>
+                Now live in <span className="text-dark-900 font-semibold">{siteConfig.currentCity}</span>
               </span>
             </div>
           </Link>
@@ -47,7 +47,7 @@ export default function Header() {
               href="/scooty-rental-in-varanasi" 
               className="text-dark-600 hover:text-dark-950 transition-colors"
             >
-              Scootys
+              Scooties
             </Link>
             <Link 
               href="/bike-rental-in-varanasi" 
@@ -65,7 +65,7 @@ export default function Header() {
               href="/locations" 
               className="text-dark-600 hover:text-dark-950 transition-colors"
             >
-              Pickup Hubs
+              Pickup Areas
             </Link>
             <Link 
               href="/blog" 
@@ -81,7 +81,7 @@ export default function Header() {
               rel="noopener noreferrer"
               className="text-primary-600 hover:text-primary-700 font-semibold inline-flex items-center gap-1 bg-primary-50 hover:bg-primary-100/70 px-2.5 py-1 rounded-full text-xs transition-colors"
             >
-              <span>💼</span> List Your Fleet
+              <span>💼</span> Partner With Us
             </a>
           </div>
 
@@ -94,12 +94,12 @@ export default function Header() {
               📞 {siteConfig.contact.phoneDisplay}
             </a>
             <a
-              href={getWhatsAppBookingUrl({ customText: "Hi! I want to check availability for scooty/bike rental in Varanasi." })}
+              href={getBookingUrl({ customText: "Hi! I want to compare bike, scooty and car rentals in Varanasi." })}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-primary text-xs md:text-sm py-2.5 px-5"
             >
-              <span>Instant Book</span>
+              <span>Find a Ride</span>
               <span className="text-xs">→</span>
             </a>
           </div>
@@ -159,7 +159,7 @@ export default function Header() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="block px-3 py-2 rounded-lg hover:bg-dark-100 text-dark-800"
               >
-                Pickup Hubs (12+ in Kashi)
+                Pickup Areas (12+ in Kashi)
               </Link>
               <Link
                 href="/blog"
@@ -173,7 +173,7 @@ export default function Header() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="block px-3 py-2 rounded-lg hover:bg-dark-100 text-dark-800"
               >
-                About Our Fleet Network
+                About Riding by Shitlas
               </Link>
               <Link
                 href="/contact"
@@ -186,12 +186,12 @@ export default function Header() {
 
             <div className="pt-2 border-t border-dark-200/60 flex flex-col gap-2">
               <a
-                href={getWhatsAppBookingUrl({ customText: "Hi! I want to check scooty/bike rental availability in Varanasi." })}
+                href={getBookingUrl({ customText: "Hi! I want to compare bike, scooty and car rentals in Varanasi." })}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-primary w-full text-center justify-center text-sm py-3"
               >
-                Instant WhatsApp Booking
+                Find a Ride in Varanasi
               </a>
               <a
                 href={getWhatsAppPartnerUrl()}
@@ -199,7 +199,7 @@ export default function Header() {
                 rel="noopener noreferrer"
                 className="btn-outline w-full text-center justify-center text-xs py-2.5 text-primary-600 border-primary-200 bg-primary-50"
               >
-                💼 Partner With Us (List Your Fleet)
+                💼 Rental Partner? Join Riding
               </a>
             </div>
           </div>

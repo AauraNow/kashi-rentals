@@ -21,8 +21,8 @@
   }
 
   ::selection {
-    background-color: #ffdcd2;
-    color: #431206;
+    background-color: #bae6fd;
+    color: #082f49;
   }
 }
 
@@ -83,7 +83,7 @@
     @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-dark-100 text-dark-700 border border-dark-200/60;
   }
 
-  .badge-ember {
+  .badge-sky {
     @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-primary-50 text-primary-600 border border-primary-200;
   }
 
@@ -165,7 +165,7 @@
   display: inline-block;
   width: 3px;
   height: 1em;
-  background-color: #f05123;
+  background-color: #0284c7;
   border-radius: 9999px;
   flex-shrink: 0;
 }
@@ -205,7 +205,7 @@
   content: '•';
   position: absolute;
   left: 0.35rem;
-  color: #f05123;
+  color: #0284c7;
   font-weight: bold;
   font-size: 1.1rem;
   line-height: 1;
@@ -227,20 +227,20 @@
 }
 
 .blog-content a {
-  color: #f05123;
+  color: #0284c7;
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: #ffdcd2;
+  text-decoration-color: #bae6fd;
   transition: all 0.15s ease;
 }
 
 .blog-content a:hover {
-  color: #d94217;
-  text-decoration-color: #f05123;
+  color: #0369a1;
+  text-decoration-color: #0284c7;
 }
 
 .blog-content blockquote {
-  border-left: 3px solid #f05123;
+  border-left: 3px solid #0284c7;
   background: #fafafa;
   margin: 1.75rem 0;
   padding: 1.2rem 1.5rem;
@@ -290,7 +290,7 @@
 
 .blog-content code {
   background: #f4f4f5;
-  color: #d94217;
+  color: #0369a1;
   padding: 0.15em 0.4em;
   border-radius: 4px;
   font-size: 0.875em;

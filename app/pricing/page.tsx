@@ -31,7 +31,7 @@ export default function PricingPage() {
     "availability": "https://schema.org/InStock",
     "seller": {
       "@type": "LocalBusiness",
-      "name": "Kashi Rentals • by Awaken AI"
+      "name": "Riding by Shitlas"
     }
   };
 
@@ -63,7 +63,7 @@ export default function PricingPage() {
               const isPopular = plan.duration.includes('3 Days') || plan.duration.includes('7 Days');
               const bookUrl = getWhatsAppBookingUrl({
                 duration: plan.duration,
-                customText: `Hi! I want to book a two-wheeler for ${plan.duration} on Kashi Rentals. Please confirm availability.`
+                customText: `Hi! I want to book a two-wheeler for ${plan.duration} on Riding. Please confirm availability.`
               });
 
               return (
@@ -227,7 +227,7 @@ export default function PricingPage() {
 
               <div className="mt-8 pt-4">
                 <a
-                  href={getWhatsAppBookingUrl({ customText: "Hi! I'm interested in special student or weekly discount packages on Kashi Rentals." })}
+                  href={getWhatsAppBookingUrl({ customText: "Hi! I'm interested in special student or weekly discount packages on Riding." })}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-primary w-full text-center text-xs py-2.5 justify-center"

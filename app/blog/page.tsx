@@ -6,8 +6,8 @@ import matter from 'gray-matter';
 import { siteConfig, getWhatsAppBookingUrl } from '@/lib/config';
 
 export const metadata: Metadata = {
-  title: "Varanasi Travel Blog & Two-Wheeler Route Guides | Kashi Rentals",
-  description: "Expert travel guides for exploring Varanasi by scooty and motorcycle. Ghat circuits, Sarnath routes, sunrise itineraries, and local road tips from Awaken AI.",
+  title: "Varanasi Travel Blog & Two-Wheeler Route Guides | Riding by Shitlas",
+  description: "Expert travel guides for exploring Varanasi by scooty and motorcycle. Ghat circuits, Sarnath routes, sunrise itineraries, and local road tips from Riding by Shitlas.",
   keywords: [
     "varanasi travel blog",
     "varanasi travel tips",
@@ -85,7 +85,7 @@ export default function BlogPage() {
         <section className="py-8 pb-14 bg-white">
           <div className="container-custom max-w-5xl">
             <div className="card-minimal p-8 sm:p-12 relative overflow-hidden bg-white shadow-card">
-              <span className="badge-ember text-xs mb-4">
+              <span className="badge-sky text-xs mb-4">
                 ★ Editor&apos;s Featured Route
               </span>
               <h2 className="heading-lg mb-3">

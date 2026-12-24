@@ -10,17 +10,17 @@ const config: Config = {
     extend: {
       colors: {
         primary: {
-          50: '#fff6f3',
-          100: '#ffede7',
-          200: '#ffdcd2',
-          300: '#ffbcae',
-          400: '#ff8a70',
-          500: '#f05123', // Modern Terracotta Ember
-          600: '#d94217',
-          700: '#b93510',
-          800: '#952d11',
-          900: '#7b2912',
-          950: '#431206',
+          50: '#f0f9ff',
+          100: '#e0f2fe',
+          200: '#bae6fd',
+          300: '#7dd3fc',
+          400: '#38bdf8',
+          500: '#0ea5e9', // Sheetal Sky
+          600: '#0284c7',
+          700: '#0369a1',
+          800: '#075985',
+          900: '#0c4a6e',
+          950: '#082f49',
         },
         dark: {
           50: '#fafafa',

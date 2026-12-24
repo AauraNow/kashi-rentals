@@ -23,20 +23,20 @@ export default function SplashScreen() {
 
   return (
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-white transition-opacity duration-500 ease-out"
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-gradient-to-b from-primary-50 to-white transition-opacity duration-500 ease-out"
       style={{ opacity: fadeOut ? 0 : 1, pointerEvents: fadeOut ? 'none' : 'all' }}
     >
       <div
         className="flex flex-col items-center gap-4 transition-transform duration-500 ease-out"
         style={{ transform: fadeOut ? 'scale(0.96)' : 'scale(1)' }}
       >
-        <div className="w-20 h-20 rounded-2xl bg-primary-50 border border-primary-100 flex items-center justify-center shadow-subtle p-2">
+        <div className="w-20 h-20 rounded-2xl flex items-center justify-center shadow-card">
           <Image
-            src="/logo.png"
-            alt="Kashi Rentals - by Awaken AI"
+            src="/logo-animated.svg"
+            alt="Riding by Shitlas"
             width={72}
             height={72}
-            className="object-contain"
+            className="object-contain rounded-2xl"
             priority
           />
         </div>

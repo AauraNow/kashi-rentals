@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { siteConfig, getWhatsAppPartnerUrl } from '@/lib/config';
 
 export default function Footer() {
@@ -11,7 +12,8 @@ export default function Footer() {
           
           {/* Brand & Platform Identity */}
           <div className="space-y-4">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5">
+              <Image src="/logo.svg" alt="Riding by Shitlas" width={32} height={32} className="rounded-lg" />
               <span className="text-xl font-bold tracking-tight text-white">
                 {siteConfig.name}
               </span>
@@ -21,12 +23,12 @@ export default function Footer() {
             </div>
             
             <p className="text-sm text-dark-400 leading-relaxed">
-              The modern two-wheeler mobility network. We connect travelers, students, and pilgrims with vetted local scooty and bike fleets across Varanasi.
+              Riding is a rental aggregator by Shitlas. We bring verified local bike, scooty and car rental partners onto one platform so travelers can compare rates and book with confidence. Starting in Varanasi, built for the world.
             </p>
 
             <div className="text-xs space-y-1.5 text-dark-400 pt-2">
               <p className="flex items-center gap-2 text-dark-300">
-                <span>📍</span> Near Varanasi Cantt Railway Station, UP
+                <span>📍</span> Varanasi, Uttar Pradesh
               </p>
               <p className="flex items-center gap-2">
                 <span>✉️</span> {siteConfig.contact.email}
@@ -40,37 +42,37 @@ export default function Footer() {
           {/* Renter Links */}
           <div>
             <h4 className="text-sm font-semibold uppercase tracking-wider text-white mb-4">
-              Explore Rentals
+              Explore Riding
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link href="/scooty-rental-in-varanasi" className="hover:text-primary-400 transition-colors">
-                  Scooty Rental (Activa & Jupiter)
+                  Scooty Rental in Varanasi
                 </Link>
               </li>
               <li>
                 <Link href="/bike-rental-in-varanasi" className="hover:text-primary-400 transition-colors">
-                  Bike Rental (Royal Enfield & 150cc)
+                  Bike Rental in Varanasi
                 </Link>
               </li>
               <li>
                 <Link href="/pricing" className="hover:text-primary-400 transition-colors">
-                  Pricing & Daily / Weekly Passes
+                  Rental Rates & Packages
                 </Link>
               </li>
               <li>
                 <Link href="/locations" className="hover:text-primary-400 transition-colors">
-                  All 12+ Pickup Hubs
+                  All Pickup Areas
                 </Link>
               </li>
               <li>
                 <Link href="/blog" className="hover:text-primary-400 transition-colors">
-                  Varanasi Travel Guides & Routes
+                  Varanasi Travel Guides
                 </Link>
               </li>
               <li>
                 <Link href="/terms-and-conditions" className="hover:text-primary-400 transition-colors">
-                  Rental Agreement & Policies
+                  Rental Terms & Policies
                 </Link>
               </li>
             </ul>
@@ -79,12 +81,12 @@ export default function Footer() {
           {/* Key Pickup Hubs */}
           <div>
             <h4 className="text-sm font-semibold uppercase tracking-wider text-white mb-4">
-              Popular Pickup Hubs
+              Popular Pickup Areas
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link href="/locations/varanasi-cantt" className="hover:text-primary-400 transition-colors">
-                  Varanasi Cantt Station Hub
+                  Varanasi Cantt Station
                 </Link>
               </li>
               <li>
@@ -115,17 +117,17 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* For Fleet Operators & Expansion */}
+          {/* For Rental Partners & Expansion */}
           <div>
             <h4 className="text-sm font-semibold uppercase tracking-wider text-white mb-4">
-              For Fleet Operators
+              For Rental Partners
             </h4>
             <div className="bg-dark-900/90 border border-dark-800 rounded-xl p-4 text-xs space-y-3">
               <p className="text-dark-300 font-medium">
-                Own scootys or bikes in Varanasi?
+                Run a bike, scooty or car rental?
               </p>
               <p className="text-dark-400 leading-relaxed">
-                Join our aggregator network to get verified tourist bookings and high-intent leads with zero upfront listing fees.
+                List your fleet on Riding, run it with our partner app and reach tourists searching for the best rate. No upfront listing fee.
               </p>
               <a
                 href={getWhatsAppPartnerUrl()}
@@ -133,13 +135,13 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-500 hover:bg-primary-600 text-white font-semibold transition-colors"
               >
-                <span>💼 List Your Fleet</span>
+                <span>💼 Become a Partner</span>
                 <span>→</span>
               </a>
             </div>
 
             <div className="mt-4 pt-3 border-t border-dark-900 text-xs">
-              <span className="text-dark-500 block">Expansion Roadmap:</span>
+              <span className="text-dark-500 block">Coming next:</span>
               <span className="text-dark-400">Ayodhya • Prayagraj • Rishikesh</span>
             </div>
           </div>
@@ -148,13 +150,13 @@ export default function Footer() {
         {/* Bottom Bar & Clean SEO Breadcrumbs */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-dark-500">
           <p>
-            &copy; {currentYear} {siteConfig.name} ({siteConfig.brandSubtitle}). All rights reserved.
+            &copy; {currentYear} {siteConfig.name} {siteConfig.brandSubtitle}. All rights reserved.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-dark-400">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
             <span>•</span>
-            <Link href="/about" className="hover:text-white transition-colors">About Platform</Link>
+            <Link href="/about" className="hover:text-white transition-colors">About Riding</Link>
             <span>•</span>
             <Link href="/pricing" className="hover:text-white transition-colors">Rental Rates</Link>
             <span>•</span>

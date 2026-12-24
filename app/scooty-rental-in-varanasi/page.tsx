@@ -28,7 +28,7 @@ export default function ScootyRentalPage() {
     "serviceType": "Scooty Rental",
     "provider": {
       "@type": "LocalBusiness",
-      "name": "Kashi Rentals • by Awaken AI"
+      "name": "Riding by Shitlas"
     },
     "areaServed": {
       "@type": "City",
@@ -145,7 +145,7 @@ export default function ScootyRentalPage() {
                 >
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <span className="badge-ember text-[11px]">
+                      <span className="badge-sky text-[11px]">
                         {scooty.badge}
                       </span>
                       <span className="badge-verified text-[11px]">
