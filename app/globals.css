@@ -29,7 +29,7 @@
 @layer components {
   /* Minimal High-Converting Buttons */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-primary-500 text-white font-medium text-sm md:text-base rounded-full hover:bg-primary-600 active:scale-[0.98] transition-all duration-200 shadow-subtle hover:shadow-card;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-primary-700 text-white font-medium text-sm md:text-base rounded-full hover:bg-primary-800 active:scale-[0.98] transition-all duration-200 shadow-subtle hover:shadow-card;
   }
 
   .btn-secondary {
@@ -84,7 +84,7 @@
   }
 
   .badge-sky {
-    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-primary-50 text-primary-600 border border-primary-200;
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-primary-50 text-primary-700 border border-primary-200;
   }
 
   .badge-verified {
@@ -115,15 +115,6 @@
 
   .animate-pulse-subtle {
     animation: pulseSubtle 3s infinite ease-in-out;
-  }
-
-  @keyframes splashProgress {
-    from { width: 0%; }
-    to   { width: 100%; }
-  }
-
-  .splash-progress {
-    animation: splashProgress 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 }
 
@@ -227,7 +218,7 @@
 }
 
 .blog-content a {
-  color: #0284c7;
+  color: #0369a1;
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-color: #bae6fd;

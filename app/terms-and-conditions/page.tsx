@@ -100,7 +100,7 @@ export default function TermsPage() {
               </div>
               <div className="mt-4 pt-4 border-t border-dark-200/80 flex items-center justify-between text-xs text-dark-500">
                 <span>Last Updated: October 2026</span>
-                <Link href="/contact" className="text-primary-600 font-semibold hover:underline">
+                <Link href="/contact" className="text-primary-700 font-semibold hover:underline">
                   Contact Desk →
                 </Link>
               </div>

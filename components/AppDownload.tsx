@@ -76,7 +76,7 @@ export default function AppDownload({ variant }: AppDownloadProps) {
           <ul className="space-y-3 text-sm text-dark-700">
             {["Compare rates from verified local partners", "Book bikes, scooties and cars in a few taps", "Track your booking and pickup details", "Get help from the Riding team"].map((point) => (
               <li key={point} className="flex items-start gap-3 bg-white border border-dark-200/80 rounded-xl px-4 py-3">
-                <svg className="w-4 h-4 text-primary-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 text-primary-700 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
                 </svg>
                 <span>{point}</span>

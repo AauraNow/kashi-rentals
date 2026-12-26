@@ -128,7 +128,7 @@ export default function ReviewCarousel() {
             <div>
               <div className="flex items-center justify-between gap-2 mb-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-primary-50 border border-primary-100 text-primary-600 font-bold flex items-center justify-center text-sm">
+                  <div className="w-10 h-10 rounded-full bg-primary-50 border border-primary-100 text-primary-700 font-bold flex items-center justify-center text-sm">
                     {review.name.charAt(0)}
                   </div>
                   <div>

@@ -45,7 +45,7 @@ export default function FloatingCTA() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-[1.8] inline-flex items-center justify-center gap-1.5 py-3 px-4 bg-primary-500 hover:bg-primary-600 active:scale-[0.98] text-white rounded-xl font-semibold text-xs transition-all shadow-subtle"
+            className="flex-[1.8] inline-flex items-center justify-center gap-1.5 py-3 px-4 bg-primary-700 hover:bg-primary-800 active:scale-[0.98] text-white rounded-xl font-semibold text-xs transition-all shadow-subtle"
           >
             <span>💬 Chat to Book</span>
             <span className="text-primary-200 text-[11px]">→</span>

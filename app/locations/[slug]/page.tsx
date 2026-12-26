@@ -1,6 +1,9 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
+import PhotoCredit from '@/components/PhotoCredit';
+import { photos } from '@/lib/images';
 import { getLocationBySlug, getAllLocationSlugs } from '@/lib/locations';
 import FAQItem from '@/components/FAQItem';
 import StructuredData from '@/components/StructuredData';
@@ -118,13 +121,28 @@ export default async function LocationPage(props: { params: Promise<{ slug: stri
             {location.title}
           </h1>
 
-          <p className="text-lg font-semibold text-primary-600 mb-4">
+          <p className="text-lg font-semibold text-primary-700 mb-4">
             {location.subtitle}
           </p>
 
           <p className="text-sm sm:text-base text-dark-600 leading-relaxed mb-8 max-w-3xl">
             {location.description}
           </p>
+
+          {location.slug === 'sarnath' && (
+            <figure className="mb-8">
+              <Image
+                src={photos.sarnath.src}
+                alt={photos.sarnath.alt}
+                width={photos.sarnath.width}
+                height={photos.sarnath.height}
+                sizes="(min-width: 896px) 896px, 100vw"
+                priority
+                className="w-full h-auto rounded-2xl"
+              />
+              <figcaption className="mt-2"><PhotoCredit photo={photos.sarnath} /></figcaption>
+            </figure>
+          )}
 
           <div className="flex flex-wrap items-center gap-3">
             <a
@@ -168,12 +186,12 @@ export default async function LocationPage(props: { params: Promise<{ slug: stri
             {location.popularRoutes.map((route, index) => (
               <div key={index} className="bg-white p-5 rounded-2xl border border-dark-200/80 shadow-subtle flex flex-col justify-between">
                 <div>
-                  <span className="text-[11px] font-bold text-primary-600 uppercase block mb-1">Route</span>
+                  <span className="text-[11px] font-bold text-primary-700 uppercase block mb-1">Route</span>
                   <h3 className="font-bold text-sm text-dark-950 mb-2">{route.destination}</h3>
                 </div>
                 <div className="pt-3 border-t border-dark-100 flex items-center justify-between text-xs text-dark-600">
                   <span>Distance: <strong>{route.distance}</strong></span>
-                  <span className="text-primary-600 font-semibold">{route.time}</span>
+                  <span className="text-primary-700 font-semibold">{route.time}</span>
                 </div>
               </div>
             ))}
@@ -206,7 +224,7 @@ export default async function LocationPage(props: { params: Promise<{ slug: stri
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
               <div className="p-5 rounded-2xl bg-dark-50 border border-dark-200/80">
                 <span className="badge-pill text-[11px] uppercase font-semibold mb-2">Scooty Rental</span>
-                <div className="text-3xl font-extrabold text-primary-600 my-1">
+                <div className="text-3xl font-extrabold text-primary-700 my-1">
                   ₹299<span className="text-xs font-normal text-dark-500"> / 24 hrs</span>
                 </div>
                 <p className="text-xs text-dark-600 mt-2">Honda Activa 6G, TVS Jupiter, Hero Pleasure+</p>
@@ -214,7 +232,7 @@ export default async function LocationPage(props: { params: Promise<{ slug: stri
 
               <div className="p-5 rounded-2xl bg-dark-50 border border-dark-200/80">
                 <span className="badge-pill text-[11px] uppercase font-semibold mb-2">Motorcycle Rental</span>
-                <div className="text-3xl font-extrabold text-primary-600 my-1">
+                <div className="text-3xl font-extrabold text-primary-700 my-1">
                   ₹499+<span className="text-xs font-normal text-dark-500"> / 24 hrs</span>
                 </div>
                 <p className="text-xs text-dark-600 mt-2">Honda CB Shine, Pulsar 150, Royal Enfield 350</p>

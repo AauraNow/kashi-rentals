@@ -5,7 +5,6 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingCTA from "@/components/FloatingCTA";
-import SplashScreen from "@/components/SplashScreen";
 import { siteConfig } from "@/lib/config";
 
 // Plus Jakarta Sans – modern, geometric, crisp sans-serif font
@@ -63,11 +62,13 @@ export const metadata: Metadata = {
     title: 'Riding by Shitlas | Compare Bike, Scooty & Car Rentals in Varanasi',
     description: 'Compare rates from verified local rental partners in Varanasi. Bikes and scooties from ₹299/day with doorstep delivery and 24/7 support.',
     siteName: 'Riding by Shitlas',
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Riding by Shitlas: compare bike, scooty and car rentals in Varanasi' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Riding by Shitlas | Compare Bike, Scooty & Car Rentals in Varanasi',
     description: 'Best rates on bikes, scooties and cars from verified local partners in Varanasi, from ₹299/day.',
+    images: ['/og-image.jpg'],
   },
   robots: {
     index: true,
@@ -102,7 +103,6 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
       </head>
       <body className={`${fontSans.variable} font-sans min-h-screen flex flex-col bg-white text-dark-950 selection:bg-primary-100 selection:text-primary-950`}>
-        <SplashScreen />
         {/* Google Analytics */}
         {gaId && (
           <>

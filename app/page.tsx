@@ -5,7 +5,10 @@ import { locations } from '@/lib/locations';
 import { vehicles } from '@/lib/pricing';
 import { siteConfig, getBookingUrl, getWhatsAppPartnerUrl } from '@/lib/config';
 import QuickBookWidget from '@/components/QuickBookWidget';
+import Image from 'next/image';
 import AppDownload from '@/components/AppDownload';
+import PhotoCredit from '@/components/PhotoCredit';
+import { photos } from '@/lib/images';
 
 // Dynamic imports for performance
 const LocationCard = dynamic(() => import('@/components/LocationCard'), {
@@ -179,7 +182,7 @@ export default function HomePage() {
 
             <h1 className="heading-xl mb-5 text-dark-950 font-extrabold tracking-tight">
               Rent a Bike, Scooty or Car in Varanasi <br className="hidden sm:inline" />
-              <span className="text-primary-600">at the Best Local Rates</span>
+              <span className="text-primary-700">at the Best Local Rates</span>
             </h1>
 
             <p className="text-base sm:text-lg md:text-xl text-dark-600 max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
@@ -191,7 +194,7 @@ export default function HomePage() {
             <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-dark-600">
               {["Verified local partners", "Compare rates in one place", "Doorstep delivery options", "Support on WhatsApp"].map((item) => (
                 <div key={item} className="flex items-center gap-1.5">
-                  <svg className="w-4 h-4 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-4 h-4 text-primary-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
                   </svg>
                   <span>{item}</span>
@@ -207,15 +210,26 @@ export default function HomePage() {
 
       {/* 3. What is Riding (AEO-friendly definition block) */}
       <section className="section-padding bg-white border-t border-dark-100">
-        <div className="container-custom max-w-4xl">
-          <div className="text-center mb-10">
+        <div className="container-custom max-w-5xl">
+          <figure className="mb-12">
+            <Image
+              src={photos.ghatsMorning.src}
+              alt={photos.ghatsMorning.alt}
+              width={photos.ghatsMorning.width}
+              height={photos.ghatsMorning.height}
+              sizes="(min-width: 1024px) 1024px, 100vw"
+              className="w-full h-56 sm:h-72 md:h-96 object-cover rounded-3xl"
+            />
+            <figcaption className="mt-2 text-right"><PhotoCredit photo={photos.ghatsMorning} /></figcaption>
+          </figure>
+          <div className="text-center mb-10 max-w-4xl mx-auto">
             <div className="inline-flex items-center gap-1.5 badge-pill mb-3">
               <span>🌬️</span>
               <span>About Riding</span>
             </div>
             <h2 className="heading-lg">What Is Riding by Shitlas?</h2>
           </div>
-          <div className="space-y-4 text-sm sm:text-base text-dark-700 leading-relaxed">
+          <div className="space-y-4 text-sm sm:text-base text-dark-700 leading-relaxed max-w-4xl mx-auto">
             <p>
               <strong className="text-dark-950">Riding is a vehicle rental aggregator built by Shitlas.</strong>{' '}
               Instead of walking from shop to shop, you can compare bike, scooty and car rentals from verified local partners and pick the one that fits your budget and route.
@@ -251,7 +265,7 @@ export default function HomePage() {
               { n: "03", t: "Pick up and ride", d: "Collect from a partner near you or ask for doorstep delivery where offered. Keep your driving licence and an ID handy." },
             ].map((step) => (
               <div key={step.n} className="bg-white p-7 rounded-2xl border border-primary-100 shadow-subtle">
-                <div className="w-10 h-10 rounded-full bg-primary-50 text-primary-600 font-bold flex items-center justify-center text-sm mb-4 border border-primary-100">
+                <div className="w-10 h-10 rounded-full bg-primary-50 text-primary-700 font-bold flex items-center justify-center text-sm mb-4 border border-primary-100">
                   {step.n}
                 </div>
                 <h3 className="text-lg font-bold text-dark-950 mb-2">{step.t}</h3>
@@ -315,7 +329,7 @@ export default function HomePage() {
 
                     <div className="flex items-baseline gap-1.5 my-3">
                       <span className="text-xs font-medium text-dark-500">from</span>
-                      <span className="text-3xl font-extrabold text-primary-600 tracking-tight">
+                      <span className="text-3xl font-extrabold text-primary-700 tracking-tight">
                         ₹{vehicle.pricePerDay}
                       </span>
                       <span className="text-xs font-medium text-dark-500">
@@ -386,7 +400,7 @@ export default function HomePage() {
               { t: "Built to grow", d: "Varanasi is our first city. The same Riding experience is planned for more travel cities across India and beyond.", icon: "M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" },
             ].map((item) => (
               <div key={item.t} className="card-minimal">
-                <div className="w-10 h-10 rounded-xl bg-primary-50 border border-primary-100 flex items-center justify-center text-primary-600 mb-4">
+                <div className="w-10 h-10 rounded-xl bg-primary-50 border border-primary-100 flex items-center justify-center text-primary-700 mb-4">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     {item.icon.split(' M').map((d, i) => (
                       <path key={i} strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={i === 0 ? d : `M${d}`} />

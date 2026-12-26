@@ -88,7 +88,7 @@ export default function PricingPage() {
                     <div className="space-y-3 py-3 border-t border-b border-dark-100">
                       <div>
                         <span className="text-[11px] text-dark-500 block uppercase font-medium">Scooty</span>
-                        <div className="text-2xl font-bold text-primary-600">
+                        <div className="text-2xl font-bold text-primary-700">
                           ₹{plan.scootyPrice}
                         </div>
                       </div>
@@ -166,7 +166,7 @@ export default function PricingPage() {
                 <ul className="space-y-3">
                   {requiredDocuments.map((doc, index) => (
                     <li key={index} className="flex items-start gap-2.5 text-xs sm:text-sm text-dark-700">
-                      <span className="w-5 h-5 rounded-full bg-primary-50 text-primary-600 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">
+                      <span className="w-5 h-5 rounded-full bg-primary-50 text-primary-700 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">
                         {index + 1}
                       </span>
                       <span>{doc}</span>
@@ -198,7 +198,7 @@ export default function PricingPage() {
                       <h4 className="font-bold text-sm text-dark-900">BHU Student Discount</h4>
                       <p className="text-xs text-dark-500">With valid BHU / college ID</p>
                     </div>
-                    <span className="text-sm font-bold text-primary-600 bg-primary-50 px-2.5 py-1 rounded-lg">
+                    <span className="text-sm font-bold text-primary-700 bg-primary-50 px-2.5 py-1 rounded-lg">
                       From ₹1,999/mo
                     </span>
                   </div>
@@ -208,7 +208,7 @@ export default function PricingPage() {
                       <h4 className="font-bold text-sm text-dark-900">7-Day Pilgrimage Pass</h4>
                       <p className="text-xs text-dark-500">Includes ghat and Sarnath routes</p>
                     </div>
-                    <span className="text-sm font-bold text-primary-600 bg-primary-50 px-2.5 py-1 rounded-lg">
+                    <span className="text-sm font-bold text-primary-700 bg-primary-50 px-2.5 py-1 rounded-lg">
                       Save ₹200
                     </span>
                   </div>
@@ -218,7 +218,7 @@ export default function PricingPage() {
                       <h4 className="font-bold text-sm text-dark-900">Monthly Long-Stay</h4>
                       <p className="text-xs text-dark-500">Full vehicle maintenance included</p>
                     </div>
-                    <span className="text-sm font-bold text-primary-600 bg-primary-50 px-2.5 py-1 rounded-lg">
+                    <span className="text-sm font-bold text-primary-700 bg-primary-50 px-2.5 py-1 rounded-lg">
                       ₹6,499/mo
                     </span>
                   </div>

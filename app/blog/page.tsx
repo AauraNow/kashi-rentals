@@ -89,7 +89,7 @@ export default function BlogPage() {
                 ★ Editor&apos;s Featured Route
               </span>
               <h2 className="heading-lg mb-3">
-                <Link href={`/blog/${posts[0].slug}`} className="hover:text-primary-600 transition-colors">
+                <Link href={`/blog/${posts[0].slug}`} className="hover:text-primary-700 transition-colors">
                   {posts[0].frontmatter.title}
                 </Link>
               </h2>
@@ -138,7 +138,7 @@ export default function BlogPage() {
                           </span>
                         </div>
 
-                        <h3 className="text-base font-bold text-dark-950 group-hover:text-primary-600 transition-colors mb-2 line-clamp-2">
+                        <h3 className="text-base font-bold text-dark-950 group-hover:text-primary-700 transition-colors mb-2 line-clamp-2">
                           {post.frontmatter.title}
                         </h3>
 
@@ -149,7 +149,7 @@ export default function BlogPage() {
 
                       <div className="pt-3 border-t border-dark-100 flex items-center justify-between text-[11px] text-dark-400">
                         <span>{new Date(post.frontmatter.date).toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
-                        <span className="text-primary-600 font-semibold group-hover:translate-x-0.5 transition-transform">
+                        <span className="text-primary-700 font-semibold group-hover:translate-x-0.5 transition-transform">
                           Read Guide →
                         </span>
                       </div>

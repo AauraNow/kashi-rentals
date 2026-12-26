@@ -21,7 +21,7 @@ export default function FAQItem({ question, answer }: FAQItemProps) {
           {question}
         </h3>
         <div className={`w-8 h-8 rounded-full bg-dark-50 border border-dark-200/60 flex items-center justify-center text-dark-700 flex-shrink-0 transition-transform duration-300 ${
-          isOpen ? 'rotate-180 bg-primary-50 text-primary-600 border-primary-200' : ''
+          isOpen ? 'rotate-180 bg-primary-50 text-primary-700 border-primary-200' : ''
         }`}>
           <svg
             className="w-4 h-4 fill-none stroke-current"

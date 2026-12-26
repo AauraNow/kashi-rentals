@@ -198,24 +198,24 @@ export default async function BlogPost(props: BlogPostProps) {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <Link href="/scooty-rental-in-varanasi" className="card-minimal p-5 block group">
-              <span className="text-xs font-bold text-primary-600">🛵 SCOOTY FLEET</span>
-              <h3 className="font-bold text-sm text-dark-950 group-hover:text-primary-600 transition-colors my-1">
+              <span className="text-xs font-bold text-primary-700">🛵 SCOOTY FLEET</span>
+              <h3 className="font-bold text-sm text-dark-950 group-hover:text-primary-700 transition-colors my-1">
                 Honda Activa & Jupiter
               </h3>
               <p className="text-xs text-dark-500">From ₹299/day with helmet</p>
             </Link>
 
             <Link href="/bike-rental-in-varanasi" className="card-minimal p-5 block group">
-              <span className="text-xs font-bold text-primary-600">🏍️ MOTORCYCLE FLEET</span>
-              <h3 className="font-bold text-sm text-dark-950 group-hover:text-primary-600 transition-colors my-1">
+              <span className="text-xs font-bold text-primary-700">🏍️ MOTORCYCLE FLEET</span>
+              <h3 className="font-bold text-sm text-dark-950 group-hover:text-primary-700 transition-colors my-1">
                 Royal Enfield & Pulsar
               </h3>
               <p className="text-xs text-dark-500">From ₹499/day for highway tours</p>
             </Link>
 
             <Link href="/locations" className="card-minimal p-5 block group">
-              <span className="text-xs font-bold text-primary-600">📍 PICKUP HUBS</span>
-              <h3 className="font-bold text-sm text-dark-950 group-hover:text-primary-600 transition-colors my-1">
+              <span className="text-xs font-bold text-primary-700">📍 PICKUP HUBS</span>
+              <h3 className="font-bold text-sm text-dark-950 group-hover:text-primary-700 transition-colors my-1">
                 12+ Locations in Kashi
               </h3>
               <p className="text-xs text-dark-500">Cantt, Assi, BHU Lanka, Sigra</p>

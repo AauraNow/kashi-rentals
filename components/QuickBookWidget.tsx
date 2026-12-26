@@ -28,16 +28,17 @@ export default function QuickBookWidget({ locations }: QuickBookWidgetProps) {
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
           Find Your Ride
         </span>
-        <span className="text-primary-600 font-medium">Compare local partners</span>
+        <span className="text-primary-700 font-medium">Compare local partners</span>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {/* Vehicle Select */}
         <div>
-          <label className="block text-[11px] font-semibold text-dark-600 uppercase mb-1">
+          <label htmlFor="qb-vehicle" className="block text-[11px] font-semibold text-dark-600 uppercase mb-1">
             I Need A
           </label>
           <select
+            id="qb-vehicle"
             value={vehicle}
             onChange={(e) => setVehicle(e.target.value)}
             className="w-full bg-dark-50 border border-dark-200/80 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-medium text-dark-900 focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition-all cursor-pointer"
@@ -51,10 +52,11 @@ export default function QuickBookWidget({ locations }: QuickBookWidgetProps) {
 
         {/* Pickup Hub Select */}
         <div>
-          <label className="block text-[11px] font-semibold text-dark-600 uppercase mb-1">
+          <label htmlFor="qb-pickup" className="block text-[11px] font-semibold text-dark-600 uppercase mb-1">
             Pickup Area
           </label>
           <select
+            id="qb-pickup"
             value={pickup}
             onChange={(e) => setPickup(e.target.value)}
             className="w-full bg-dark-50 border border-dark-200/80 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-medium text-dark-900 focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition-all cursor-pointer"
@@ -73,10 +75,11 @@ export default function QuickBookWidget({ locations }: QuickBookWidgetProps) {
         {/* Duration Select & Book Button */}
         <div className="flex gap-2 items-end">
           <div className="w-24 sm:w-28 flex-shrink-0">
-            <label className="block text-[11px] font-semibold text-dark-600 uppercase mb-1">
+            <label htmlFor="qb-days" className="block text-[11px] font-semibold text-dark-600 uppercase mb-1">
               Days
             </label>
             <select
+              id="qb-days"
               value={duration}
               onChange={(e) => setDuration(e.target.value)}
               className="w-full bg-dark-50 border border-dark-200/80 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-medium text-dark-900 focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition-all cursor-pointer"
