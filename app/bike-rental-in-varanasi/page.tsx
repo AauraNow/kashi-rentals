@@ -96,7 +96,7 @@ export default function BikeRentalPage() {
 
           <h1 className="heading-xl mb-4">
             Bike Rental in Varanasi <br className="hidden sm:inline" />
-            <span className="text-primary-600">Starting at ₹499/day</span>
+            <span className="text-primary-700">Starting at ₹499/day</span>
           </h1>
 
           <p className="text-base sm:text-lg text-dark-600 max-w-2xl mx-auto mb-8">
@@ -155,7 +155,7 @@ export default function BikeRentalPage() {
                     <h3 className="text-xl font-bold text-dark-950 mb-1">{bike.name}</h3>
 
                     <div className="flex items-baseline gap-1 my-3">
-                      <span className="text-3xl font-extrabold text-primary-600">₹{bike.price}</span>
+                      <span className="text-3xl font-extrabold text-primary-700">₹{bike.price}</span>
                       <span className="text-xs text-dark-500">/ day (24 hrs)</span>
                     </div>
 
@@ -197,7 +197,7 @@ export default function BikeRentalPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
             <div className="card-minimal">
-              <div className="w-9 h-9 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center mb-3">
+              <div className="w-9 h-9 rounded-xl bg-primary-50 text-primary-700 flex items-center justify-center mb-3">
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
@@ -209,7 +209,7 @@ export default function BikeRentalPage() {
             </div>
 
             <div className="card-minimal">
-              <div className="w-9 h-9 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center mb-3">
+              <div className="w-9 h-9 rounded-xl bg-primary-50 text-primary-700 flex items-center justify-center mb-3">
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -222,7 +222,7 @@ export default function BikeRentalPage() {
             </div>
 
             <div className="card-minimal">
-              <div className="w-9 h-9 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center mb-3">
+              <div className="w-9 h-9 rounded-xl bg-primary-50 text-primary-700 flex items-center justify-center mb-3">
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>

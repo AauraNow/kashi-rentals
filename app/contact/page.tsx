@@ -109,10 +109,10 @@ export default function ContactPage() {
                 {activeTab === 'renter' ? (
                   <form onSubmit={handleRenterSubmit} className="space-y-4">
                     <div>
-                      <label className="block text-xs font-semibold text-dark-700 uppercase mb-1.5">
+                      <label htmlFor="contact-field-1" className="block text-xs font-semibold text-dark-700 uppercase mb-1.5">
                         Your Full Name *
                       </label>
-                      <input
+                      <input id="contact-field-1"
                         type="text"
                         required
                         placeholder="e.g. Rahul Sharma"
@@ -124,10 +124,10 @@ export default function ContactPage() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-semibold text-dark-700 uppercase mb-1.5">
+                        <label htmlFor="contact-field-2" className="block text-xs font-semibold text-dark-700 uppercase mb-1.5">
                           WhatsApp / Phone Number *
                         </label>
-                        <input
+                        <input id="contact-field-2"
                           type="tel"
                           required
                           placeholder="e.g. 9876543210"
@@ -137,10 +137,10 @@ export default function ContactPage() {
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-dark-700 uppercase mb-1.5">
+                        <label htmlFor="contact-field-3" className="block text-xs font-semibold text-dark-700 uppercase mb-1.5">
                           Email (Optional)
                         </label>
-                        <input
+                        <input id="contact-field-3"
                           type="email"
                           placeholder="name@email.com"
                           className="w-full px-4 py-3 bg-dark-50 border border-dark-200/80 rounded-xl text-sm text-dark-900 focus:outline-none focus:border-primary-500 focus:bg-white transition-all"
@@ -152,10 +152,10 @@ export default function ContactPage() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-semibold text-dark-700 uppercase mb-1.5">
+                        <label htmlFor="contact-field-4" className="block text-xs font-semibold text-dark-700 uppercase mb-1.5">
                           Vehicle Type *
                         </label>
-                        <select
+                        <select id="contact-field-4"
                           value={formData.vehicleType}
                           onChange={(e) => setFormData({...formData, vehicleType: e.target.value})}
                           className="w-full px-4 py-3 bg-dark-50 border border-dark-200/80 rounded-xl text-sm text-dark-900 focus:outline-none focus:border-primary-500 focus:bg-white transition-all"
@@ -170,10 +170,10 @@ export default function ContactPage() {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-dark-700 uppercase mb-1.5">
+                        <label htmlFor="contact-field-5" className="block text-xs font-semibold text-dark-700 uppercase mb-1.5">
                           Pickup Hub *
                         </label>
-                        <select
+                        <select id="contact-field-5"
                           value={formData.pickupLocation}
                           onChange={(e) => setFormData({...formData, pickupLocation: e.target.value})}
                           className="w-full px-4 py-3 bg-dark-50 border border-dark-200/80 rounded-xl text-sm text-dark-900 focus:outline-none focus:border-primary-500 focus:bg-white transition-all"
@@ -192,10 +192,10 @@ export default function ContactPage() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-semibold text-dark-700 uppercase mb-1.5">
+                        <label htmlFor="contact-field-6" className="block text-xs font-semibold text-dark-700 uppercase mb-1.5">
                           Start Date
                         </label>
-                        <input
+                        <input id="contact-field-6"
                           type="date"
                           className="w-full px-4 py-3 bg-dark-50 border border-dark-200/80 rounded-xl text-sm text-dark-900 focus:outline-none focus:border-primary-500 focus:bg-white transition-all"
                           value={formData.startDate}
@@ -204,10 +204,10 @@ export default function ContactPage() {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-dark-700 uppercase mb-1.5">
+                        <label htmlFor="contact-field-7" className="block text-xs font-semibold text-dark-700 uppercase mb-1.5">
                           Duration (Days) *
                         </label>
-                        <input
+                        <input id="contact-field-7"
                           type="number"
                           min="1"
                           required
@@ -219,10 +219,10 @@ export default function ContactPage() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-dark-700 uppercase mb-1.5">
+                      <label htmlFor="contact-field-8" className="block text-xs font-semibold text-dark-700 uppercase mb-1.5">
                         Special Requests (Hotel address, extra helmet, etc.)
                       </label>
-                      <textarea
+                      <textarea id="contact-field-8"
                         rows={3}
                         className="w-full px-4 py-3 bg-dark-50 border border-dark-200/80 rounded-xl text-sm text-dark-900 focus:outline-none focus:border-primary-500 focus:bg-white transition-all"
                         value={formData.message}
@@ -242,10 +242,10 @@ export default function ContactPage() {
                 ) : (
                   <form onSubmit={handlePartnerSubmit} className="space-y-4">
                     <div>
-                      <label className="block text-xs font-semibold text-dark-700 uppercase mb-1.5">
+                      <label htmlFor="contact-field-9" className="block text-xs font-semibold text-dark-700 uppercase mb-1.5">
                         Your Name / Agency Owner *
                       </label>
-                      <input
+                      <input id="contact-field-9"
                         type="text"
                         required
                         placeholder="e.g. Amit Singh"
@@ -257,10 +257,10 @@ export default function ContactPage() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-semibold text-dark-700 uppercase mb-1.5">
+                        <label htmlFor="contact-field-10" className="block text-xs font-semibold text-dark-700 uppercase mb-1.5">
                           WhatsApp Phone *
                         </label>
-                        <input
+                        <input id="contact-field-10"
                           type="tel"
                           required
                           placeholder="e.g. 9876543210"
@@ -270,10 +270,10 @@ export default function ContactPage() {
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-dark-700 uppercase mb-1.5">
+                        <label htmlFor="contact-field-11" className="block text-xs font-semibold text-dark-700 uppercase mb-1.5">
                           Agency / Brand Name
                         </label>
-                        <input
+                        <input id="contact-field-11"
                           type="text"
                           placeholder="e.g. Banaras Bike Care"
                           className="w-full px-4 py-3 bg-dark-50 border border-dark-200/80 rounded-xl text-sm text-dark-900 focus:outline-none focus:border-primary-500 focus:bg-white transition-all"
@@ -285,10 +285,10 @@ export default function ContactPage() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-semibold text-dark-700 uppercase mb-1.5">
+                        <label htmlFor="contact-field-12" className="block text-xs font-semibold text-dark-700 uppercase mb-1.5">
                           Vehicles in Fleet
                         </label>
-                        <select
+                        <select id="contact-field-12"
                           value={partnerData.fleetCount}
                           onChange={(e) => setPartnerData({...partnerData, fleetCount: e.target.value})}
                           className="w-full px-4 py-3 bg-dark-50 border border-dark-200/80 rounded-xl text-sm text-dark-900 focus:outline-none focus:border-primary-500 focus:bg-white transition-all"
@@ -301,10 +301,10 @@ export default function ContactPage() {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-dark-700 uppercase mb-1.5">
+                        <label htmlFor="contact-field-13" className="block text-xs font-semibold text-dark-700 uppercase mb-1.5">
                           City / Operating Hub
                         </label>
-                        <input
+                        <input id="contact-field-13"
                           type="text"
                           className="w-full px-4 py-3 bg-dark-50 border border-dark-200/80 rounded-xl text-sm text-dark-900 focus:outline-none focus:border-primary-500 focus:bg-white transition-all"
                           value={partnerData.location}
@@ -314,10 +314,10 @@ export default function ContactPage() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-dark-700 uppercase mb-1.5">
+                      <label htmlFor="contact-field-14" className="block text-xs font-semibold text-dark-700 uppercase mb-1.5">
                         Vehicle Models (Activa, Classic 350, Jupiter, etc.)
                       </label>
-                      <input
+                      <input id="contact-field-14"
                         type="text"
                         className="w-full px-4 py-3 bg-dark-50 border border-dark-200/80 rounded-xl text-sm text-dark-900 focus:outline-none focus:border-primary-500 focus:bg-white transition-all"
                         value={partnerData.vehicleTypes}
@@ -343,16 +343,16 @@ export default function ContactPage() {
               
               {/* WhatsApp Card */}
               <div className="card-minimal">
-                <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md mb-2 inline-block">
+                <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md mb-2 inline-block">
                   Fastest Response (2 Mins)
                 </span>
-                <h3 className="font-bold text-base text-dark-950 mb-1">WhatsApp Helpdesk</h3>
-                <p className="text-xs text-dark-500 mb-3">Instant booking, helmet queries, and live availability</p>
+                <p className="font-bold text-base text-dark-950 mb-1">WhatsApp Helpdesk</p>
+                <p className="text-xs text-dark-600 mb-3">Instant booking, helmet queries, and live availability</p>
                 <a
                   href={`https://wa.me/${siteConfig.contact.whatsappNumber}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary-600 font-bold text-base hover:underline flex items-center gap-1.5"
+                  className="text-primary-700 font-bold text-base hover:underline flex items-center gap-1.5"
                 >
                   <span>💬 {siteConfig.contact.phoneDisplay}</span>
                   <span>→</span>
@@ -361,21 +361,21 @@ export default function ContactPage() {
 
               {/* Direct Call Card */}
               <div className="card-minimal">
-                <h3 className="font-bold text-base text-dark-950 mb-1">Phone Call Support</h3>
-                <p className="text-xs text-dark-500 mb-3">Speak directly with our Varanasi pickup desk</p>
+                <p className="font-bold text-base text-dark-950 mb-1">Phone Call Support</p>
+                <p className="text-xs text-dark-600 mb-3">Speak directly with our Varanasi pickup desk</p>
                 <a
                   href={`tel:${siteConfig.contact.phone}`}
                   className="text-dark-900 font-bold text-base hover:underline"
                 >
                   📞 {siteConfig.contact.phoneDisplay}
                 </a>
-                <p className="text-[11px] text-dark-400 mt-1">Available 7:00 AM – 9:00 PM everyday</p>
+                <p className="text-[11px] text-dark-600 mt-1">Available 7:00 AM – 9:00 PM everyday</p>
               </div>
 
               {/* Email Card */}
               <div className="card-minimal">
-                <h3 className="font-bold text-base text-dark-950 mb-1">Business & Fleet Enquiries</h3>
-                <p className="text-xs text-dark-500 mb-3">Partnerships, group bookings, and corporate tie-ups</p>
+                <p className="font-bold text-base text-dark-950 mb-1">Business & Fleet Enquiries</p>
+                <p className="text-xs text-dark-600 mb-3">Partnerships, group bookings, and corporate tie-ups</p>
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
                   className="text-dark-900 font-medium text-sm hover:underline"
@@ -386,11 +386,11 @@ export default function ContactPage() {
 
               {/* Physical Station Hub */}
               <div className="card-subtle">
-                <h3 className="font-bold text-base text-dark-950 mb-1">Main Pickup Desk</h3>
+                <p className="font-bold text-base text-dark-950 mb-1">Main Pickup Desk</p>
                 <p className="text-xs text-dark-600 leading-relaxed mb-2">
                   {siteConfig.contact.address}
                 </p>
-                <span className="text-[11px] text-dark-500 font-medium">
+                <span className="text-[11px] text-dark-600 font-medium">
                   Convenient 3-minute walk from Varanasi Cantt Railway Station Exit
                 </span>
               </div>

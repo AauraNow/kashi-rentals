@@ -41,9 +41,9 @@ export default function Footer() {
 
           {/* Renter Links */}
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-white mb-4">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-white mb-4">
               Explore Riding
-            </h4>
+            </h3>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link href="/scooty-rental-in-varanasi" className="hover:text-primary-400 transition-colors">
@@ -80,9 +80,9 @@ export default function Footer() {
 
           {/* Key Pickup Hubs */}
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-white mb-4">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-white mb-4">
               Popular Pickup Areas
-            </h4>
+            </h3>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link href="/locations/varanasi-cantt" className="hover:text-primary-400 transition-colors">
@@ -119,9 +119,9 @@ export default function Footer() {
 
           {/* For Rental Partners & Expansion */}
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-white mb-4">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-white mb-4">
               For Rental Partners
-            </h4>
+            </h3>
             <div className="bg-dark-900/90 border border-dark-800 rounded-xl p-4 text-xs space-y-3">
               <p className="text-dark-300 font-medium">
                 Run a bike, scooty or car rental?
@@ -133,7 +133,7 @@ export default function Footer() {
                 href={getWhatsAppPartnerUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-500 hover:bg-primary-600 text-white font-semibold transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-700 hover:bg-primary-800 text-white font-semibold transition-colors"
               >
                 <span>💼 Become a Partner</span>
                 <span>→</span>
@@ -141,14 +141,14 @@ export default function Footer() {
             </div>
 
             <div className="mt-4 pt-3 border-t border-dark-900 text-xs">
-              <span className="text-dark-500 block">Coming next:</span>
+              <span className="text-dark-400 block">Coming next:</span>
               <span className="text-dark-400">Ayodhya • Prayagraj • Rishikesh</span>
             </div>
           </div>
         </div>
 
         {/* Bottom Bar & Clean SEO Breadcrumbs */}
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-dark-500">
+        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-dark-400">
           <p>
             &copy; {currentYear} {siteConfig.name} {siteConfig.brandSubtitle}. All rights reserved.
           </p>

@@ -28,7 +28,7 @@ export default function Header() {
             
             <div className="flex flex-col">
               <div className="flex items-center gap-1.5">
-                <span className="text-lg md:text-xl font-bold tracking-tight text-dark-950 group-hover:text-primary-600 transition-colors">
+                <span className="text-lg md:text-xl font-bold tracking-tight text-dark-950 group-hover:text-primary-700 transition-colors">
                   {siteConfig.name}
                 </span>
                 <span className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-dark-100 text-dark-600 border border-dark-200/60 uppercase tracking-wider">
@@ -79,7 +79,7 @@ export default function Header() {
               href={getWhatsAppPartnerUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary-600 hover:text-primary-700 font-semibold inline-flex items-center gap-1 bg-primary-50 hover:bg-primary-100/70 px-2.5 py-1 rounded-full text-xs transition-colors"
+              className="text-primary-700 hover:text-primary-700 font-semibold inline-flex items-center gap-1 bg-primary-50 hover:bg-primary-100/70 px-2.5 py-1 rounded-full text-xs transition-colors"
             >
               <span>💼</span> Partner With Us
             </a>
@@ -197,7 +197,7 @@ export default function Header() {
                 href={getWhatsAppPartnerUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-outline w-full text-center justify-center text-xs py-2.5 text-primary-600 border-primary-200 bg-primary-50"
+                className="btn-outline w-full text-center justify-center text-xs py-2.5 text-primary-700 border-primary-200 bg-primary-50"
               >
                 💼 Rental Partner? Join Riding
               </a>
